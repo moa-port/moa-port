@@ -1566,7 +1566,11 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
     </div>
   </div>
 
-  <p class="v30-mapbtn-wrap"><button type="button" class="v30-mapbtn" id="homeMapBtn">🗺 アプリの地図</button></p>
+  <div class="v76-navrow">
+    <button type="button" class="v76-navbtn v76-navbtn-map" id="homeMapBtn">🗺 アプリの地図</button>
+    <button type="button" class="v76-navbtn v76-navbtn-sched" data-goto="panel-schedule">📅 予定・締切</button>
+  </div>
+  <button type="button" class="v76-todayband" id="v76TodayBand" data-goto="panel-schedule" hidden></button>
 
   <!-- STEP 5 : 重要なお知らせ（掲載期間内の重要記事を1件だけ表示。内容は新規スクリプトが差し込む） -->
   <div class="step5-important" id="step5Important" hidden>
@@ -10117,6 +10121,56 @@ if(queue.length){
 }
 })();
 
+</script>
+<style>
+/* ===== v76: HOME upper nav row (map + schedule) + today band =====
+   The two buttons match the visual strength of the v35 choice row (same size, bold, pill).
+   station-blue: map = mint #16B5A3 / white text, schedule = yellow #FFD814 / dark text
+   (the established schedule color). PERFECT STORM falls back to --btn-grad + --accent-ink. */
+.v76-navrow{display:flex;gap:8px;align-items:stretch;margin:12px 0 0}
+.v76-navbtn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:15.5px;font-weight:800;line-height:1.35;padding:12px 8px;min-height:54px;border-radius:999px;cursor:pointer;border:2px solid var(--line);background:var(--btn-grad);color:var(--accent-ink)}
+.v76-navbtn:active{transform:translateY(1px)}
+html[data-theme="station-blue"] .v76-navbtn-map{background:#16B5A3;border-color:#16B5A3;color:#FFFFFF}
+html[data-theme="station-blue"] .v76-navbtn-sched{background:#FFD814;border-color:#FFD814;color:#0D2E33}
+.v76-todayband{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;font:inherit;font-size:13px;font-weight:700;line-height:1.5;text-align:left;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.v76-todayband[hidden]{display:none}
+.v76-todayband::after{content:" \203A"}
+html[data-theme="station-blue"] .v76-todayband{background:#FFF6D8;border-color:#E3CD55}
+</style>
+<script>
+/* ===== v76: HOME today band (one line from CAL) =====
+   Date logic is JST calendar-day based (same idea as the anniversary splash;
+   separate from the app's 4am day boundary). Shows today's first item, or the
+   next upcoming item when today has none. Hidden when CAL has nothing ahead. */
+(function(){
+  var band=document.getElementById("v76TodayBand");
+  if(!band)return;
+  if(typeof CAL==="undefined"||!CAL||!CAL.length)return;
+  function pad2(n){return (n<10?"0":"")+n;}
+  function jstParts(ts){
+    var d=new Date(new Date(ts).toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
+    return {key:d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()),
+            md:(d.getMonth()+1)+"/"+d.getDate(),
+            hm:pad2(d.getHours())+":"+pad2(d.getMinutes())};
+  }
+  var todayKey=jstParts(Date.now()).key;
+  var cal=CAL.slice().sort(function(a,b){return a.ts-b.ts;});
+  var todays=[],next=null;
+  for(var i=0;i<cal.length;i++){
+    var p=jstParts(cal[i].ts);
+    if(p.key===todayKey){todays.push({p:p,label:cal[i].label});}
+    else if(p.key>todayKey){next={p:p,label:cal[i].label};break;}
+  }
+  var txt=null;
+  if(todays.length){
+    txt="\u4ECA\u65E5 "+todays[0].p.hm+"\uFF5E "+todays[0].label+(todays.length>1?"\uFF0F\u4ECA\u65E5\u306F"+todays.length+"\u4EF6":"");
+  }else if(next){
+    txt="\u6B21\u306E\u4E88\u5B9A\u306F "+next.p.md+" "+next.label;
+  }
+  if(!txt)return;
+  band.textContent=txt;
+  band.hidden=false;
+})();
 </script>
 </body>
 </html>
