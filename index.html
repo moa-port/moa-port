@@ -1675,8 +1675,9 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
     <div class="v78-cal-wd" aria-hidden="true"><span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span></div>
     <div class="v78-cal-grid" id="v78CalGrid"></div>
     <div class="v78-cal-detail" id="v78CalDetail"></div>
+<p class="v78-legend"><span class="v78-lg-label">点の色＝出演者</span><span class="v78-lg"><span class="v78-dot" style="background:#2F6FDE"></span>スビン</span><span class="v78-lg"><span class="v78-dot" style="background:#D92B3A"></span>ヨンジュン</span><span class="v78-lg"><span class="v78-dot" style="background:#2E9E5B"></span>ボムギュ</span><span class="v78-lg"><span class="v78-dot" style="background:#29A8D8"></span>テヒョン</span><span class="v78-lg"><span class="v78-dot" style="background:#8B5CF6"></span>ヒュニンカイ</span><span class="v78-lg"><span class="v78-dot" style="background:#16B5A3"></span>TXT</span></p>
     <a class="v78-gcal-btn" id="v78GcalBtn" href="#" target="_blank" rel="noopener" hidden>📅 Googleカレンダーに追加（TXTの予定が自分のカレンダーに入ります）</a>
-    <p class="v78-gcal-note" id="v78GcalNote" hidden>MOA PORT専用の公開カレンダーです</p>
+    <p class="v78-gcal-note" id="v78GcalNote" hidden>MOA PORT専用の公開カレンダーです<br>運営が更新する公開カレンダーを、あなたのカレンダーに重ねて表示するだけです。あなたの予定が他人に見られることはありません。</p>
   </div>
 
   <div class="countdown-card" id="countdownCard">
@@ -1942,7 +1943,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
     </button>
     <button type="button" class="gate-btn" data-goto="panel-radio">
       <span class="ic" aria-hidden="true">📻</span>
-      <span class="body"><span class="t">MOA ON AIRを開く</span><span class="d">韓国のSBSラジオにリクエストするガイド（ラジオタブ）</span></span>
+      <span class="body"><span class="t">MOA ON AIRを開く</span><span class="d">韓国のSBSラジオにリクエストするガイド（MOA ON AIR）</span></span>
       <span class="arr" aria-hidden="true">›</span>
     </button>
   </div>
@@ -2113,7 +2114,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
   <div class="hq-card"><h4>公開後24時間</h4><ul>
   <li>ペース管理に実数を記録して、24時間目標までの残りを確認する</li>
   <li>始まっている音楽番組の事前投票を済ませる</li>
-  <li>SBSラジオへリクエストする（ラジオタブから）</li>
+  <li>SBSラジオへリクエストする（MOA ON AIRから）</li>
   </ul></div>
   <div class="hq-card"><h4>初週（〜7日間）</h4><ul>
   <li>音楽番組の事前投票・生放送投票を、締切の早いものから順に</li>
@@ -2356,7 +2357,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
       <dt>投票アプリ</dt><dd>Mubeat ＋ MUNIVERSE（併用可）</dd>
       <dt>事前投票</dt><dd>火曜 18:00 〜 木曜 11:00</dd>
       <dt>生放送投票</dt><dd>土曜 15:15〜16:30。<strong>上位3組に入ったときだけ</strong>、最大5票</dd>
-      <dt>通貨</dt><dd>Mubeat：事前投票は1票＝3 Heart Beats。生放送投票はハートビート30個＝投票券1枚（150個＝5枚）。MUNIVERSE：1票＝Ad Lumy 60／Gold Lumy 50</dd>
+      <dt>通貨</dt><dd>Mubeat：事前投票は1票につき 3 Heart Beats。生放送投票はハートビート30個＝投票券1枚（150個＝5枚）。MUNIVERSE：1票＝Ad Lumy 60／Gold Lumy 50</dd>
     </dl>
     <p class="vt-note">Mubeatではライブで放送も視聴できます。放送後は MUNIVERSE で STAGE M PICK（〜翌週木曜 12:00、Free Lumy で1日10票）もあります。</p>
     <a class="vt-app-link" href="https://play.google.com/store/apps/details?id=com.vlending.apps.mubeat" target="_blank" rel="noopener">Mubeat を Google Play で開く →</a>
@@ -4521,6 +4522,7 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
 <section class="panel" id="panel-videos" role="tabpanel" aria-labelledby="tab-panel-videos" tabindex="0" hidden>
   <h2 id="sec-videos">🎬 動画まとめ</h2>
   <p class="sec-lede">公式チャンネルの動画をアルバムごとにまとめてあります。</p>
+    <p class="v84-vid-note">音楽番組や制作チャンネルなど、公式の配信元の動画も含みます。</p>
 
   <details class="v79-era" open>
     <summary><span class="v79-era-name">PERFECT STORM期（2026）</span><span class="v79-era-n">12本</span></summary>
@@ -4758,7 +4760,7 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
     </div>
   </details>
   <details class="v79-era">
-    <summary><span class="v79-era-name">minisode期（2020–2024）</span><span class="v79-era-n">7本</span></summary>
+    <summary><span class="v79-era-name">minisodeシリーズ期（2020–2024）</span><span class="v79-era-n">7本</span></summary>
     <div class="v79-era-body">
   <div class="v78-vid">
     <p class="v78-vid-t">『5시 53분의 하늘에서 발견한 너와 나 (Blue Hour)』公式MV <span class="v78-vid-ch">TXT／HYBE LABELS</span></p>
@@ -4991,8 +4993,8 @@ var CAL=[
  {ts:new Date("2026-11-26T10:00:00+09:00").getTime(),label:"HYBE MUSIC GROUP MERCH POP-UP 渋谷（〜12/14）"},
  {ts:new Date("2026-12-05T11:00:00+09:00").getTime(),label:"PPULBATU COOKIE HAUS 東京（〜12/20）"},
  {ts:new Date("2026-12-05T12:00:00+09:00").getTime(),label:"SOOBIN誕生日／AAA 1日目"},
- {ts:new Date("2026-12-05T13:00:00+09:00").getTime(),label:"高雄公演 MOA先行 事前申込 締切 13:00",dl:true},
- {ts:new Date("2026-12-05T23:59:00+09:00").getTime(),label:"『Sunday Driver』600万回チャレンジ締切 23:59",dl:true},
+ {ts:new Date("2026-12-05T13:00:00+09:00").getTime(),label:"高雄公演 MOA先行 事前申込 締切",dl:true},
+ {ts:new Date("2026-12-05T23:59:00+09:00").getTime(),label:"『Sunday Driver』600万回チャレンジ締切",dl:true},
  {ts:new Date("2026-12-06T12:00:00+09:00").getTime(),label:"AAA 2日目"},
  {ts:new Date("2026-12-08T18:00:00+09:00").getTime(),label:"東京公演 プレミアムシート追加抽選 結果確認・入金開始"},
  {ts:new Date("2026-12-08T18:00:00+09:00").getTime(),label:"POP-UP東京 入店予約（会員先着）開始"},
@@ -5023,7 +5025,7 @@ var CAL=[
  {ts:new Date("2026-12-24T16:30:00+09:00").getTime(),label:"SBS歌謡大祭典（YEONJUN MC・ソロ出演）"},
  {ts:new Date("2026-12-25T23:59:00+09:00").getTime(),label:"『Sweet Dreams』SEASONAL GIFT 締切",dl:true},
  {ts:new Date("2026-12-28T12:00:00+09:00").getTime(),label:"『PERFECT STORM (Angel Bite Ver.)』韓国発売"},
- {ts:new Date("2026-12-31T23:59:00+09:00").getTime(),label:"メンバーシップ更新期限 23:59",dl:true},
+ {ts:new Date("2026-12-31T23:59:00+09:00").getTime(),label:"メンバーシップ更新期限",dl:true},
  {ts:new Date("2027-01-04T18:00:00+09:00").getTime(),label:"POP-UP大阪 入店予約（会員先着）開始"},
  {ts:new Date("2027-01-06T12:00:00+09:00").getTime(),label:"Magic Lantern Event 東京"},
  {ts:new Date("2027-01-07T18:00:00+09:00").getTime(),label:"STEAL THE WIND 東京公演 1日目 開演18:00"},
@@ -6073,7 +6075,7 @@ var MOA_THEME_DEFAULT="station-blue";
     {name:"Weverse Global シーズングリーティング特典期間 終了", at:"2026-12-09T23:59:00+09:00", label:"2026年12月9日 23:59"},
     {name:"『Sunday Driver』600万回チャレンジ（SOOBIN BIRTHDAY GIFT）締切", at:"2026-12-05T23:59:00+09:00", label:"2026年12月5日 23:59"},
     {name:"高雄公演 MOA会員先行 終了", at:"2026-12-12T21:00:00+09:00", label:"2026年12月12日 21:00"},
-    {name:"MOA MEMBERSHIP (JP) 2026年12月満了分の更新締切", at:"2026-12-31T23:59:00+09:00", label:"2026年12月31日 23:59"},
+    {name:"メンバーシップ更新締切（MOA MEMBERSHIP (JP) 2026年12月満了分）", at:"2026-12-31T23:59:00+09:00", label:"2026年12月31日 23:59"},
     {name:"高雄公演 MOA Membership先行 事前申込 締切", at:"2026-12-05T13:00:00+09:00", label:"2026年12月5日 13:00"},
     {name:"『LAYERS OF US』ハッシュタグキャンペーン 終了", at:"2026-12-31T23:59:00+09:00", label:"2026年12月31日 23:59"}
   ];
@@ -8286,12 +8288,12 @@ var QA=[
 {id:"2-8",cat:"vote",q:"投票アイテムはどうやって集めるの？",kw:["アイテム","集め方","広告","ミッション"],a:"アプリごとに、広告を見たり、アプリ内のミッションをしたりして集める形が多いよ。その日に集められるものは「今日の集票チェックリスト」にまとまっているよ。",date:D,jump:{label:"集票チェックリストをひらく",t:"panel",id:"panel-mission"}},
 {id:"2-9",cat:"vote",q:"集めた投票アイテムに有効期限はある？",kw:["有効期限","期限","消える","アイテム"],a:"アプリごとに違うので、ここでは断定できないよ。各アプリの中の案内（マイページやアイテムの画面）で確認してね。期限があるアプリもあるから、集めたら早めに使うのがおすすめだよ。",jump:{label:"投票タブをひらく",t:"panel",id:"panel-vote"}},
 {id:"2-10",cat:"vote",q:"投票アプリにログインできない",kw:["ログイン","入れない","エラー"],a:"まずは、通信の状態・アプリが最新版かどうか・ログイン方法（メール／SNSなど）が合っているかを確認してみて。それでも難しいときは、各アプリの公式ヘルプを見てね。",jump:{label:"投票タブをひらく",t:"panel",id:"panel-vote"}},
-{id:"3-1",cat:"radio",q:"ラジオにリクエストしたい",kw:["ラジオ","リクエスト","SBS"],a:"「ラジオ」タブ（MOA ON AIR）から行けるよ。日本からでも参加できるルートがあるよ。まず会員登録から始めてね。",date:D,jump:{label:"ラジオタブをひらく",t:"panel",id:"panel-radio"}},
-{id:"3-2",cat:"radio",q:"会員登録はどうやるの？",kw:["会員登録","登録","メール認証","SBS"],a:"SBSの会員登録は、メール認証でできるよ。韓国の電話番号は要らないよ。手順はラジオタブのガイドにあるよ。",date:D,jump:{label:"ラジオタブをひらく",t:"panel",id:"panel-radio"}},
-{id:"3-3",cat:"radio",q:"韓国語のリクエスト文を作りたい",kw:["韓国語","文章","ビルダー","文を作"],a:"ラジオタブに「文章ビルダー」があるよ。曲を選ぶと、韓国語のリクエスト文が作れるよ。",date:D,jump:{label:"ラジオタブをひらく",t:"panel",id:"panel-radio"}},
-{id:"3-4",cat:"radio",q:"ゴリラアプリって何？",kw:["ゴリラ","고릴라","アプリ"],a:"SBSのラジオを聞くための公式アプリ「고릴라（ゴリラ）」だよ。入手先はラジオタブのガイドにあるよ。",date:D,jump:{label:"ラジオタブをひらく",t:"panel",id:"panel-radio"}},
-{id:"3-5",cat:"radio",q:"リクエストすると何がいいの？",kw:["リクエスト","効果","ON-AIR","点数"],a:"人気歌謡には、実際に放送で曲が流れた回数で決まる「ON-AIR点」があるよ。リクエストは、その後押しの一つだよ。ただし、リクエストすることと、実際に放送されることは別だよ。送った分が必ず流れるわけではないよ。",date:D,jump:{label:"ラジオタブをひらく",t:"panel",id:"panel-radio"}},
-{id:"3-6",cat:"radio",q:"リクエストを送ったら完了？確認方法は？",kw:["確認","完了","送れた"],a:"送信できれば完了だよ。放送で流れたかどうかを、一人分ずつ確認する方法はないよ。正直に言うと、そこは分からない形になるよ。",date:D,jump:{label:"ラジオタブをひらく",t:"panel",id:"panel-radio"}},
+{id:"3-1",cat:"radio",q:"ラジオにリクエストしたい",kw:["ラジオ","リクエスト","SBS"],a:"「ラジオ」タブ（MOA ON AIR）から行けるよ。日本からでも参加できるルートがあるよ。まず会員登録から始めてね。",date:D,jump:{label:"MOA ON AIRをひらく",t:"panel",id:"panel-radio"}},
+{id:"3-2",cat:"radio",q:"会員登録はどうやるの？",kw:["会員登録","登録","メール認証","SBS"],a:"SBSの会員登録は、メール認証でできるよ。韓国の電話番号は要らないよ。手順はMOA ON AIRのガイドにあるよ。",date:D,jump:{label:"MOA ON AIRをひらく",t:"panel",id:"panel-radio"}},
+{id:"3-3",cat:"radio",q:"韓国語のリクエスト文を作りたい",kw:["韓国語","文章","ビルダー","文を作"],a:"MOA ON AIRに「文章ビルダー」があるよ。曲を選ぶと、韓国語のリクエスト文が作れるよ。",date:D,jump:{label:"MOA ON AIRをひらく",t:"panel",id:"panel-radio"}},
+{id:"3-4",cat:"radio",q:"ゴリラアプリって何？",kw:["ゴリラ","고릴라","アプリ"],a:"SBSのラジオを聞くための公式アプリ「고릴라（ゴリラ）」だよ。入手先はMOA ON AIRのガイドにあるよ。",date:D,jump:{label:"MOA ON AIRをひらく",t:"panel",id:"panel-radio"}},
+{id:"3-5",cat:"radio",q:"リクエストすると何がいいの？",kw:["リクエスト","効果","ON-AIR","点数"],a:"人気歌謡には、実際に放送で曲が流れた回数で決まる「ON-AIR点」があるよ。リクエストは、その後押しの一つだよ。ただし、リクエストすることと、実際に放送されることは別だよ。送った分が必ず流れるわけではないよ。",date:D,jump:{label:"MOA ON AIRをひらく",t:"panel",id:"panel-radio"}},
+{id:"3-6",cat:"radio",q:"リクエストを送ったら完了？確認方法は？",kw:["確認","完了","送れた"],a:"送信できれば完了だよ。放送で流れたかどうかを、一人分ずつ確認する方法はないよ。正直に言うと、そこは分からない形になるよ。",date:D,jump:{label:"MOA ON AIRをひらく",t:"panel",id:"panel-radio"}},
 {id:"4-1",cat:"app",q:"文字を大きくしたい",kw:["文字","大きく","小さい","フォント"],a:"画面の上にある「メニューと文字の大きさ」から、5段階で変えられるよ。ガイドの第1章にも図つきで説明があるよ。",jump:{label:"ガイド第1章をひらく",t:"guide",g:"b",ch:"gd-b-ch1"}},
 {id:"4-2",cat:"app",q:"表示が古い・一部が見えない",kw:["古い","見えない","表示","おかしい"],a:"SNSアプリの中のブラウザで開くと、古い表示が残ることがあるよ。ChromeやSafariで、このページを開き直してみて。",jump:{label:"困ったときの早見表をひらく",t:"guide",g:"c"}},
 {id:"4-3",cat:"app",q:"テーマ（色）を変えたい",kw:["テーマ","色","ダーク","PERFECT STORM"],a:"HOMEの上のヒーローにあるボタンで、「PERFECT STORM」と「通常テーマ」を切り替えられるよ。通常テーマは、スマホのダークモード設定に影響されず、常に明るい表示だよ。",jump:{label:"HOMEをひらく",t:"panel",id:"panel-station-home"}},
@@ -8388,6 +8390,20 @@ function renderQs(cat){
   QA.filter(function(x){return x.cat===cat;}).forEach(function(x){var b=document.createElement("button");b.type="button";b.className="cg-chip";b.textContent=x.q;b.addEventListener("click",function(){ask(x);});chips.appendChild(b);});
 }
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function dlTitle(el,hm){
+  var t="";
+  var ct=el.querySelector(".ct");
+  if(ct&&ct.childNodes.length){t=ct.childNodes[0].textContent||"";}
+  if(!t.replace(/\s+/g,"")){var st=el.querySelector("strong");if(st){t=st.textContent||"";}}
+  if(!t.replace(/\s+/g,"")){
+    var node=el;
+    for(var i=0;i<4&&node;i++){var s=(node.textContent||"").replace(/\s+/g," ").trim();if(s.length>=6){t=s;break;}node=node.parentElement;}
+  }
+  t=(t||"").replace(/\s+/g," ").trim();
+  t=t.replace(/＋ MY ACTIVITYに追加/g,"").replace(/追加済み\s*✓/g,"").trim();
+  if(hm){t=t.replace(new RegExp(hm+"まで$"),"").replace(new RegExp(hm+"$"),"").trim();}
+  return t;
+}
 function deadlineItems(maxDays){
   var now=new Date();var start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   var end=new Date(start.getTime()+(maxDays+1)*86400000);
@@ -8395,10 +8411,9 @@ function deadlineItems(maxDays){
   document.querySelectorAll("[data-deadline]").forEach(function(el){
     var t=Date.parse(el.getAttribute("data-deadline"));if(!isFinite(t))return;
     if(t<start.getTime()||t>=end.getTime())return;
-    var node=el,txt="";
-    for(var i=0;i<4&&node;i++){var s=(node.textContent||"").replace(/\s+/g," ").trim();if(s.length>=6){txt=s;break;}node=node.parentElement;}
-    if(!txt||seen[txt])return;seen[txt]=1;
     var d=new Date(t);var hm=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+    var txt=dlTitle(el,hm);
+    if(!txt||seen[txt+"|"+t])return;seen[txt+"|"+t]=1;
     out.push({t:t,text:txt.slice(0,60),day:(d.getMonth()+1)+"/"+d.getDate(),time:hm});
   });
   out.sort(function(a,b){return a.t-b.t;});return out.slice(0,4);
@@ -9523,7 +9538,7 @@ var LIVE=[
 ];
 var VOTES=[
  {name:"人気歌謡 事前投票",app:"LiNC",segs:[[1,720,1439],[2,0,1439],[3,0,1439],[4,0,1439],[5,0,1439]],conf:"official",fact:"1票＝30PまたはGEM 8個／1日最大10票"},
- {name:"音楽中心 事前投票",app:"Mubeat",segs:[[2,1080,1439],[3,0,1439],[4,0,660]],conf:"official",fact:"1票＝3 Heart Beats／上限なし"},
+ {name:"音楽中心 事前投票",app:"Mubeat",segs:[[2,1080,1439],[3,0,1439],[4,0,660]],conf:"official",fact:"1票につき 3 Heart Beats／上限なし"},
  {name:"M COUNTDOWN 事前投票",app:"Mnet Plus",segs:[[6,0,1439],[0,0,1439],[1,0,1439]],conf:"official",fact:"1日5票／ポイント消費なし"},
  {name:"ミュージックバンク 事前投票",app:"coogoong",segs:[[0,900,1439],[1,0,1439],[2,0,1439],[3,0,660]],conf:"fan",fact:"1票＝50 Blue・Gold／1回最大500票・10分クールダウン"},
  {name:"音楽中心 生放送投票",app:"Mubeat",segs:[[6,915,989]],conf:"official",fact:"候補3組のみ／最大5票"}
@@ -10967,5 +10982,19 @@ var G_CAL_ADD_URL = "https://calendar.google.com/calendar/u/1?cid=NWY5ZGUwNzUwMj
   render();
 })();
 </script>
+<style>
+/* ============ v84: 2段組レイアウト / 特大文字サイズ調整 / 凡例・注記 ============ */
+.check-item{flex-wrap:wrap}
+.check-item .ct{flex:1 1 calc(100% - 36px)}
+.check-item .ma-add-btn{margin:10px 0 0 36px}
+.day li{flex-wrap:wrap}
+.day li .txt{flex:1 1 calc(100% - 50px)}
+.day li .ma-add-btn{margin:8px 0 0}
+html[data-fs="xlarge"] .v77-navrow3 .v76-navbtn{font-size:10.5px;letter-spacing:0;padding:10px 2px;white-space:normal;word-break:keep-all;line-height:1.35}
+.v78-legend{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;font-size:11.5px;color:var(--sub);margin:10px 2px 2px;line-height:1.5}
+.v78-lg{display:inline-flex;align-items:center;gap:4px}
+.v78-lg-label{font-weight:700;color:var(--ink)}
+.v84-vid-note{font-size:12px;color:var(--sub);margin:2px 0 10px;line-height:1.6}
+</style>
 </body>
 </html>
