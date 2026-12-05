@@ -1859,6 +1859,10 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
   <h2 id="sec-announce"><span class="no">🔔</span>お知らせ</h2>
   <p class="sec-lede">このアプリ自体の更新・お知らせです。</p>
   <button type="button" class="back-btn announce-back">‹ タブ表示に戻る</button>
+  <article class="news-item" data-announce-id="20261206-onair-concierge">
+    <div class="news-meta"><span class="news-date">2026年12月6日</span></div>
+    <p class="news-sum">MOA ON AIRに『ON-AIR点について、調べて分かったこと』を追加しました。コンシェルジュに『Googleカレンダーへの追加のしかた』と『ラジオの時間を通知してもらう方法』を追加しました。</p>
+  </article>
   <article class="news-item" data-announce-id="20261205-radio-ai-notify">
     <div class="news-meta"><span class="news-date">2026年12月5日</span></div>
     <p class="news-sum">MOA ON AIRに『ラジオの時間を、AIに知らせてもらう』案内を追加しました。</p>
@@ -2271,6 +2275,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
   <p class="sec-lede">達成した記録を残していきます。</p>
   <div class="gift-history">
     <ul>
+      <li><span class="gh-date">期間：2026年12月1日〜12月5日</span>SOOBIN BIRTHDAY GIFT『Sunday Driver』（目標：YouTube公式MV 600万回再生）は、最終値 約522万回（表示値・最終確認 2026-12-05）で、目標未達のまま期間が終了しました。確認日：2026年12月5日／根拠：YouTubeの表示値</li>
       <li><span class="gh-date">達成日：2026年11月25日</span>『I'll See You There Tomorrow』がSpotifyで1億回再生を達成（TXTの公式曲として22曲目）。確認日：2026年11月25日／根拠：Spotifyの公開数値</li>
     </ul>
   </div>
@@ -2742,6 +2747,13 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
       <li>それでも「0点＝1回も流れなかった」という意味なので、<strong>0を1回に変える</strong>ことには意味があります。ラジオは、リクエストという形でファン側から働きかけられる数少ない窓口です。</li>
     </ul></div>
     <div class="rd-note"><span class="tag">⚠ 効くのは集計週だけ</span><p>放送点に反映されるのは、<strong>放送前週の月曜〜放送週の月曜</strong>の集計期間に流れた分だけです。リクエスト作戦はカムバ期（新曲を出して活動する時期）の、この週に絞って行う施策です。</p></div>
+    <div class="rd-card"><p style="margin:0 0 8px"><strong>ON-AIR点について、調べて分かったこと</strong></p><ul>
+      <li>人気歌謡のON-AIR点は、SBS TVとSBSラジオで曲が放送された回数で集計されます。（公式の集計基準）</li>
+      <li>本国の応援チームも、ラジオで選曲・放送されることを目指してリクエストを行っています。TXT本国の音源チームも、同じ形で呼びかけていました。</li>
+      <li>有料SMSとアプリのリクエストで、点数の扱いが違うという情報はありません。違いは「採用されやすさ」と言われています。（ファンダムの情報）</li>
+      <li>注意：2026年11月29日の人気歌謡では、ラジオで放送された実績があった週でも、ON-AIRが0点のことがありました。放送されれば必ず点になるとは限りません。（理由は公表されていません）</li>
+      <li>日本など海外の会員の申請がどう扱われるかは、SBSに問い合わせ中です。</li>
+    </ul></div>
   </section>
 
   <section class="rd-sec" id="rd-templates" hidden>
@@ -8345,6 +8357,7 @@ var QA=[
 {id:"3-4",cat:"radio",q:"ゴリラアプリって何？",kw:["ゴリラ","고릴라","アプリ"],a:"SBSのラジオを聞くための公式アプリ「고릴라（ゴリラ）」だよ。入手先はMOA ON AIRのガイドにあるよ。",date:D,jump:{label:"MOA ON AIRをひらく",t:"panel",id:"panel-radio"}},
 {id:"3-5",cat:"radio",q:"リクエストすると何がいいの？",kw:["リクエスト","効果","ON-AIR","点数"],a:"人気歌謡には、実際に放送で曲が流れた回数で決まる「ON-AIR点」があるよ。リクエストは、その後押しの一つだよ。ただし、リクエストすることと、実際に放送されることは別だよ。送った分が必ず流れるわけではないよ。",date:D,jump:{label:"MOA ON AIRをひらく",t:"panel",id:"panel-radio"}},
 {id:"3-6",cat:"radio",q:"リクエストを送ったら完了？確認方法は？",kw:["確認","完了","送れた"],a:"送信できれば完了だよ。放送で流れたかどうかを、一人分ずつ確認する方法はないよ。正直に言うと、そこは分からない形になるよ。",date:D,jump:{label:"MOA ON AIRをひらく",t:"panel",id:"panel-radio"}},
+{id:"3-7",cat:"radio",q:"ラジオの時間を通知してもらうには？",kw:["ラジオ","通知","リマインダー","知らせて","時間"],a:"このアプリからは通知を送れないんだけど、方法があるよ。『MOA ON AIR（ラジオリクエスト）』の狙い目の番組のところに『ラジオの時間を、AIに知らせてもらう』という案内があって、普段使っているAI（Muse・ChatGPT・Geminiなど）にコピペして送る文が置いてあるの。その文をAIに送ると、番組の時間に知らせてもらえるようになるよ。毎日版と、カムバの時だけの版の2つがあるから、合う方を使ってね。",date:D,jump:{label:"MOA ON AIRをひらく",t:"panel",id:"panel-radio"}},
 {id:"4-1",cat:"app",q:"文字を大きくしたい",kw:["文字","大きく","小さい","フォント"],a:"画面の上にある「メニューと文字の大きさ」から、5段階で変えられるよ。ガイドの第1章にも図つきで説明があるよ。",jump:{label:"ガイド第1章をひらく",t:"guide",g:"b",ch:"gd-b-ch1"}},
 {id:"4-2",cat:"app",q:"表示が古い・一部が見えない",kw:["古い","見えない","表示","おかしい"],a:"SNSアプリの中のブラウザで開くと、古い表示が残ることがあるよ。ChromeやSafariで、このページを開き直してみて。",jump:{label:"困ったときの早見表をひらく",t:"guide",g:"c"}},
 {id:"4-3",cat:"app",q:"テーマ（色）を変えたい",kw:["テーマ","色","ダーク","PERFECT STORM"],a:"HOMEの上のヒーローにあるボタンで、「PERFECT STORM」と「通常テーマ」を切り替えられるよ。通常テーマは、スマホのダークモード設定に影響されず、常に明るい表示だよ。",jump:{label:"HOMEをひらく",t:"panel",id:"panel-station-home"}},
@@ -8357,6 +8370,7 @@ var QA=[
 {id:"4-10",cat:"app",q:"別のスマホにデータを移したい",kw:["スマホ","移す","機種変更","端末"],a:"順番は2つだよ。①今のスマホで、MY ACTIVITYのデータ管理からJSONを書き出す。②新しいスマホで、このページを開いて、データ管理からそのファイルを読み込む。",jump:{label:"ガイド第2章をひらく",t:"guide",g:"b",ch:"gd-b-ch2"}},
 {id:"4-11",cat:"app",q:"間違えてデータを消してしまった",kw:["消した","削除","しまった"],a:"アーカイブ（隠しただけ）なら、元に戻せるよ。「完全に消す」をした場合は、書き出しておいた控えファイルから復元してね。ガイド第5章に、場合ごとの戻し方があるよ。",jump:{label:"ガイド第5章をひらく",t:"guide",g:"b",ch:"gd-b-ch5"}},
 {id:"4-12",cat:"app",q:"日本語以外で読みたい（翻訳）",kw:["翻訳","英語","韓国語","English","한국어","translate"],a:"海外の方へ。このページをChromeで開くと、ブラウザの「翻訳」から、あなたの言語に訳して読めます。\n해외에서 보시는 분께. 이 페이지를 Chrome으로 열면 브라우저의 '번역' 기능으로 자신의 언어로 바꿔 읽을 수 있어요.\nReading from outside Japan? Open this page in Chrome and use the browser's Translate option to read it in your language."},
+{id:"4-13",cat:"app",q:"Googleカレンダーに予定を追加するには？",kw:["Googleカレンダー","カレンダーに追加","予定を追加","自分のカレンダー"],a:"『予定・締切』のカレンダーの下にある『Googleカレンダーに追加』のボタンを押してね。Googleにログインしていると『このカレンダーを追加しますか？』と出るので、『追加』を選ぶと、自分のGoogleカレンダーでTXTの予定が見られるようになるよ。スマホのGoogleカレンダーアプリでも、同じアカウントならそのまま見られるよ。追加しても、あなたのカレンダーの中身が誰かに見えることはないから安心してね（見る専用のカレンダーです）。",jump:{label:"予定・締切タブをひらく",t:"panel",id:"panel-schedule"}},
 {id:"5-1",cat:"info",q:"この情報は公式の発表？",kw:["公式","発表","ラベル","確認中"],a:"情報にはラベルが付いているよ。「公式発表」＝公式の発表、「ファン共有情報」＝ファンの間で共有されている情報、「確認中」＝まだ確認できていない情報、「運営による整理・解釈」＝運営が整理した内容だよ。",jump:{label:"最新情報をひらく",t:"panel",id:"panel-news"}},
 {id:"5-2",cat:"info",q:"締切が近いものは？",kw:["締切","近い","まもなく"],dyn:"deadlineSoon",jump:{label:"予定・締切タブをひらく",t:"panel",id:"panel-schedule"}},
 {id:"5-3",cat:"info",q:"GIFTって何？進捗はどこ？",kw:["GIFT","ギフト","進捗","チャレンジ"],a:"GIFTは、メンバーの誕生日などに合わせて、対象曲の再生回数の目標にみんなで挑む企画だよ。進捗はGIFTタブで見られるよ（今の回数／目標／確認日つき）。",jump:{label:"GIFTタブをひらく",t:"panel",id:"panel-gift"}},
@@ -10964,7 +10978,7 @@ html[data-theme="station-blue"] .v76-navbtn-mission{background:#45BDF2;border-co
    ここにURLを入れると、予定・締切パネルのカレンダーの下に
    ボタンが表示されます。空文字の間は、ボタンは出ません。
    ============================================================ */
-var G_CAL_ADD_URL = "https://calendar.google.com/calendar/u/1?cid=NWY5ZGUwNzUwMjgzMjQ5NWJiMjFiOWQ0ZmZiMDlmNjNlNTliMTkwYjlmYjk4NjI3NGIwZTBjZmQxZGU4Mzg0NUBncm91cC5jYWxlbmRhci5nb29tbGUuY29t";
+var G_CAL_ADD_URL = "https://calendar.google.com/calendar/r?cid=NWY5ZGUwNzUwMjgzMjQ5NWJiMjFiOWQ0ZmZiMDlmNjNlNTliMTkwYjlmYjk4NjI3NGIwZTBjZmQxZGU4Mzg0NUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t";
 </script>
 <script>
 /* ===== v78: 予定カレンダー（CAL + 締切データ + 記念日EVENTS を統合） ===== */
