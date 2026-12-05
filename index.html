@@ -4058,7 +4058,7 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
   <div id="hsArchiveList"></div>
   <p class="hs-note" id="hsArchiveEmpty">完成した森は、ここに残ります。</p>
   <h3 class="hs-h">星の森について</h3>
-  <p class="hs-note">星の森は、この端末の中だけの記録です。MY ACTIVITYの完了記録を読み取るだけで、書き換えることはありません。「あと○ヶ月分」は、活動した月の残りの数で、完成する日付の約束ではありません。12ヶ月は目安で、期限ではありません。順位や、他の人と比べる仕組みはありません。</p>
+  <p class="hs-note">星の森は、この端末の中だけの記録です。MY ACTIVITYの完了記録を読み取るだけで、書き換えることはありません。「あと○ヶ月分」は、活動した月の残りの数で、完成する日付の約束ではありません。10ヶ月は目安で、期限ではありません。順位や、他の人と比べる仕組みはありません。</p>
   
   <!-- 作り直し試作 v3：星の森 統合案（灯り＋季節＋夜露） -->
   <h3 class="hs-h">今月の灯り・季節</h3>
@@ -10656,13 +10656,17 @@ html[data-theme="station-blue"] .v76-navbtn-sched{background:#FFD814;border-colo
 .v76-todayband::after{content:" \203A"}
 html[data-theme="station-blue"] .v76-todayband{background:#FFF6D8;border-color:#E3CD55}
 html[data-theme="station-blue"] .v76-navbtn-mission{background:#45BDF2;border-color:#45BDF2;color:#0D2E33}
-.v77-navrow3 .v76-navbtn{font-size:14px;padding:12px 4px;text-align:center}
+.v77-navrow3 .v76-navbtn{font-size:12px;letter-spacing:-0.5px;padding:12px 2px;text-align:center;white-space:nowrap;min-height:66px}
 </style>
 <script>
-/* ===== v76: HOME today band (one line from CAL) =====
+/* ===== v83: HOME today band (CAL + 締切 + 記念日 を統合。予定カレンダーの日詳細と同じ集計) =====
    Date logic is JST calendar-day based (same idea as the anniversary splash;
-   separate from the app's 4am day boundary). Shows today's first item, or the
-   next upcoming item when today has none. Hidden when CAL has nothing ahead. */
+   separate from the app's 4am day boundary). Today's items are collected with
+   the same integration and dedupe rules as the schedule calendar's day
+   detail (CAL + MOA_DL2 + MOA_EVENTS anniversaries), the headline uses the
+   earliest item, and the count matches the day detail. When today has no
+   items, shows the next upcoming CAL item, as before. Hidden when CAL has
+   nothing ahead. */
 (function(){
   var band=document.getElementById("v76TodayBand");
   if(!band)return;
@@ -10670,23 +10674,90 @@ html[data-theme="station-blue"] .v76-navbtn-mission{background:#45BDF2;border-co
   function pad2(n){return (n<10?"0":"")+n;}
   function jstParts(ts){
     var d=new Date(new Date(ts).toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
-    return {key:d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()),
+    return {y:d.getFullYear(),m:d.getMonth(),d:d.getDate(),hh:d.getHours(),mm:d.getMinutes(),
+            key:d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()),
             md:(d.getMonth()+1)+"/"+d.getDate(),
             hm:pad2(d.getHours())+":"+pad2(d.getMinutes())};
   }
-  var todayKey=jstParts(Date.now()).key;
-  var cal=CAL.slice().sort(function(a,b){return a.ts-b.ts;});
-  var todays=[],next=null;
-  for(var i=0;i<cal.length;i++){
-    var p=jstParts(cal[i].ts);
-    if(p.key===todayKey){todays.push({p:p,label:cal[i].label});}
-    else if(p.key>todayKey){next={p:p,label:cal[i].label};break;}
+  function keyOf(y,m,d){return y+"-"+pad2(m+1)+"-"+pad2(d);}
+  function fmtTime(p){return pad2(p.hh)+":"+pad2(p.mm);}
+  var MEMBERS=[
+    {tag:"YEONJUN",names:["YEONJUN","ヨンジュン"],color:"#D92B3A"},
+    {tag:"SOOBIN",names:["SOOBIN","スビン"],color:"#2F6FDE"},
+    {tag:"BEOMGYU",names:["BEOMGYU","ボムギュ"],color:"#2E9E5B"},
+    {tag:"TAEHYUN",names:["TAEHYUN","テヒョン"],color:"#29A8D8"},
+    {tag:"HUENINGKAI",names:["HUENINGKAI","ヒュニンカイ"],color:"#8B5CF6"}
+  ];
+  var TXT_COLOR="#16B5A3";
+  function tagOf(label){
+    for(var i=0;i<MEMBERS.length;i++){
+      for(var j=0;j<MEMBERS[i].names.length;j++){
+        if(label.indexOf(MEMBERS[i].names[j])>=0)return{tag:MEMBERS[i].tag,color:MEMBERS[i].color};
+      }
+    }
+    return{tag:"TXT",color:TXT_COLOR};
   }
+  var KW=["Sunday Driver","Sweet Dreams","メンバーシップ","MEMBERSHIP","KBS歌謡大祭典","高雄","Weverse Global","シーズングリーティング"];
+  function dedupeKey(label){
+    for(var i=0;i<KW.length;i++){if(label.indexOf(KW[i])>=0)return KW[i];}
+    return label;
+  }
+  var map={},seen={};
+  function addEvent(key,label,tag,time){
+    var dk=(label.indexOf("誕生日")>=0)?(key+"|bday|"+tag):(key+"|"+dedupeKey(label));
+    if(seen[dk])return;
+    seen[dk]=1;
+    if(!map[key])map[key]=[];
+    map[key].push({label:label,time:time});
+  }
+  CAL.forEach(function(e){
+    var p=jstParts(e.ts),t=tagOf(e.label);
+    addEvent(keyOf(p.y,p.m,p.d),e.label,t.tag,fmtTime(p));
+  });
+  if(window.MOA_DL2){
+    window.MOA_DL2.forEach(function(e){
+      var p=jstParts(new Date(e.at).getTime()),t=tagOf(e.name);
+      addEvent(keyOf(p.y,p.m,p.d),e.name,t.tag,fmtTime(p));
+    });
+  }
+  var nowP=jstParts(Date.now());
+  var todayKey=keyOf(nowP.y,nowP.m,nowP.d);
+  var EV_SHORT={
+    "jp-debut":{label:"TXT 日本デビュー記念日",tag:"TXT"},
+    "taehyun-bday":{label:"テヒョン 誕生日",tag:"TAEHYUN"},
+    "debut":{label:"TXT デビュー記念日",tag:"TXT"},
+    "beomgyu-bday":{label:"ボムギュ 誕生日",tag:"BEOMGYU"},
+    "hueningkai-bday":{label:"ヒュニンカイ 誕生日",tag:"HUENINGKAI"},
+    "moa-bday":{label:"MOAの誕生日",tag:"TXT"},
+    "yeonjun-bday":{label:"ヨンジュン 誕生日",tag:"YEONJUN"},
+    "soobin-bday":{label:"スビン 誕生日",tag:"SOOBIN"}
+  };
+  var EVS=window.MOA_EVENTS;
+  if(EVS){
+    EVS.forEach(function(ev){
+      var sh=EV_SHORT[ev.id];
+      if(!sh)return;
+      var mm=parseInt(ev.md.slice(0,2),10),dd=parseInt(ev.md.slice(3,5),10);
+      addEvent(keyOf(nowP.y,mm-1,dd),sh.label,sh.tag,"");
+    });
+  }
+  var todays=(map[todayKey]||[]).slice();
+  todays.sort(function(a,b){
+    var ta=a.time?a.time:"99:99",tb=b.time?b.time:"99:99";
+    return ta<tb?-1:(ta>tb?1:0);
+  });
   var txt=null;
   if(todays.length){
-    txt="\u4ECA\u65E5 "+todays[0].p.hm+"\uFF5E "+todays[0].label+(todays.length>1?"\uFF0F\u4ECA\u65E5\u306F"+todays.length+"\u4EF6":"");
-  }else if(next){
-    txt="\u6B21\u306E\u4E88\u5B9A\u306F "+next.p.md+" "+next.label;
+    var first=todays[0];
+    txt="今日 "+(first.time?first.time+"～ ":"")+first.label+(todays.length>1?"／今日は"+todays.length+"件":"");
+  }else{
+    var cal=CAL.slice().sort(function(a,b){return a.ts-b.ts;});
+    var next=null;
+    for(var i2=0;i2<cal.length;i2++){
+      var p2=jstParts(cal[i2].ts);
+      if(p2.key>todayKey){next={p:p2,label:cal[i2].label};break;}
+    }
+    if(next){txt="次の予定は "+next.p.md+" "+next.label;}
   }
   if(!txt)return;
   band.textContent=txt;
