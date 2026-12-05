@@ -468,6 +468,14 @@ table.vt-awards th{color:var(--ink-soft);font-size:14px;border-top:none}
 .rd-check-box{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
 .rd-tpl{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:18px}
 .rd-tpl-name{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:20px;line-height:1.45}
+.rd-ai{margin:28px 0 6px}
+.rd-ai-title{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:21px;line-height:1.5;margin:0 0 10px;color:#0C7C78}
+@media (prefers-color-scheme:dark){html[data-theme="perfect-storm"] #panel-radio .rd-ai-title{color:#F2F7F5}}
+.rd-ai-lede{font-size:16px;line-height:1.85;margin:0 0 18px}
+.rd-ai-first{font-size:16px;line-height:1.8;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0 10px}
+.rd-ai-more{margin:0 0 14px}
+.rd-ai-more summary{cursor:pointer;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:16px;color:var(--accent-ink);padding:8px 2px}
+.rd-ai-rest{font-size:16px;line-height:1.8;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:6px 0 4px;white-space:pre-line}
 .rd-tpl-use{font-size:15px;color:var(--ink-soft)}
 .rd-kr-text{font-size:17px;line-height:1.9;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0 8px;overflow-wrap:anywhere}
 .rd-jp-box{font-size:16px;line-height:1.85;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 14px}
@@ -1851,7 +1859,10 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
   <h2 id="sec-announce"><span class="no">🔔</span>お知らせ</h2>
   <p class="sec-lede">このアプリ自体の更新・お知らせです。</p>
   <button type="button" class="back-btn announce-back">‹ タブ表示に戻る</button>
-  <article class="news-item"><p class="news-sum">お知らせはまだありません。</p></article>
+  <article class="news-item" data-announce-id="20261205-radio-ai-notify">
+    <div class="news-meta"><span class="news-date">2026年12月5日</span></div>
+    <p class="news-sum">MOA ON AIRに『ラジオの時間を、AIに知らせてもらう』案内を追加しました。</p>
+  </article>
   
       
   
@@ -2673,6 +2684,45 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
     </div>
     <div class="rd-note"><span class="tag">大事な注意 ― 「放送中」と「受付中」は別です</span><p>番組が放送中でも、いつでもリクエストを受け付けているとは限りません。DJが受け付けを始めた合図の言葉を聞いてから送るのが基本です。合図の言葉は、②「文面コピー＆コツ」の章に音声つきで置きました。</p></div>
     <div class="rd-note"><span class="tag">時間の考え方</span><p>韓国と日本に時差はありません。ただし番組編成は変わることがあるので、実際に送る前にアプリの番組表でその日の放送を確認してください。</p></div>
+    <div class="rd-ai">
+      <h4 class="rd-ai-title">⏰ ラジオの時間を、AIに知らせてもらう</h4>
+      <p class="rd-ai-lede">このアプリからは通知を送れません。普段使っているAI（Muse・ChatGPT・Geminiなど）に下の文をコピペして送ると、韓国のSBSラジオでリクエストできる番組の時間に、通知が届くよう設定してもらえます。通知はお知らせだけです。参加できない日、やりたくない日は、そのまま流して大丈夫です。</p>
+      <div class="rd-tpl"><div class="rd-tpl-name">毎日知らせてもらう</div>
+        <p class="rd-ai-first">韓国のSBSラジオ（パワーFM）でリクエストできる番組の時間に、毎日、次の時刻に通知してください。</p>
+        <details class="rd-ai-more"><summary>文を見る</summary><p class="rd-ai-rest">7:00『キム・ヨンチョルのパワーFM』の時間だよ
+9:00『美しいこの朝、ポン・テギュです』の時間だよ
+12:00『12時にはチュ・ヒョンヨン』の時間だよ
+16:00『ファン・ジェソンの皇帝パワー』の時間だよ
+18:00『パク・ソヒョンのラブゲーム』の時間だよ
+20:00『ウェンディのヤングストリート』の時間だよ
+23:00『ディンディンのミュージックハイ』の時間だよ</p></details>
+        <button class="rd-copy-btn" data-copy="韓国のSBSラジオ（パワーFM）でリクエストできる番組の時間に、毎日、次の時刻に通知してください。
+7:00『キム・ヨンチョルのパワーFM』の時間だよ
+9:00『美しいこの朝、ポン・テギュです』の時間だよ
+12:00『12時にはチュ・ヒョンヨン』の時間だよ
+16:00『ファン・ジェソンの皇帝パワー』の時間だよ
+18:00『パク・ソヒョンのラブゲーム』の時間だよ
+20:00『ウェンディのヤングストリート』の時間だよ
+23:00『ディンディンのミュージックハイ』の時間だよ" type="button">これをコピーする</button></div>
+      <div class="rd-tpl"><div class="rd-tpl-name">カムバの時だけ知らせてもらう</div>
+        <p class="rd-ai-first">（開始日）から（終了日）までの間だけ、韓国のSBSラジオ（パワーFM）でリクエストできる番組の時間に、毎日、次の時刻に通知してください。期間が終わったら、通知は止めてください。</p>
+        <details class="rd-ai-more"><summary>文を見る</summary><p class="rd-ai-rest">7:00『キム・ヨンチョルのパワーFM』の時間だよ
+9:00『美しいこの朝、ポン・テギュです』の時間だよ
+12:00『12時にはチュ・ヒョンヨン』の時間だよ
+16:00『ファン・ジェソンの皇帝パワー』の時間だよ
+18:00『パク・ソヒョンのラブゲーム』の時間だよ
+20:00『ウェンディのヤングストリート』の時間だよ
+23:00『ディンディンのミュージックハイ』の時間だよ</p></details>
+        <button class="rd-copy-btn" data-copy="（開始日）から（終了日）までの間だけ、韓国のSBSラジオ（パワーFM）でリクエストできる番組の時間に、毎日、次の時刻に通知してください。期間が終わったら、通知は止めてください。
+7:00『キム・ヨンチョルのパワーFM』の時間だよ
+9:00『美しいこの朝、ポン・テギュです』の時間だよ
+12:00『12時にはチュ・ヒョンヨン』の時間だよ
+16:00『ファン・ジェソンの皇帝パワー』の時間だよ
+18:00『パク・ソヒョンのラブゲーム』の時間だよ
+20:00『ウェンディのヤングストリート』の時間だよ
+23:00『ディンディンのミュージックハイ』の時間だよ" type="button">これをコピーする</button></div>
+      <p class="rd-fine">※（開始日）と（終了日）は、カムバの期間に書き換えて使ってください。<br>※AIによっては通知できないものもあります。その場合はスマホのアラームでも大丈夫です。番組がない日にも届くことがあります。</p>
+    </div>
   </section>
 
   <div class="rd-next-nav" data-rdfor="3"><button type="button" data-rdgoto="4"><span class="nn-main">次のページへ進む</span><span class="nn-sub">（④ 背景・注意点）▶</span></button></div>
