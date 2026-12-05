@@ -9594,6 +9594,14 @@ function renderNow(){
   if(g)g.addEventListener("click",function(){var tb=document.getElementById("tab-panel-vote");if(tb)tb.click();});
   return;
  }
+ /* v86: お祝い帯（YEONJUN AAA 2026 2冠／2026-12-05〜12-07 JST暦日／窓が開いていない時だけ） */
+ var dk86=p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.date).padStart(2,"0");
+ if(dk86>="2026-12-05"&&dk86<="2026-12-07"){
+  zone.innerHTML='<button type="button" class="v86a-band" id="v86AwardBand">🏆 YEONJUNがAAA 2026で2冠受賞！（Grand Presence of KPop／AAAベストミュージシャン）<span class="v86a-band-open">公式ステージ映像を見る ›</span></button>';
+  var ab=document.getElementById("v86AwardBand");
+  if(ab)ab.addEventListener("click",function(){if(typeof window.MOA_openAward==="function")window.MOA_openAward();});
+  return;
+ }
  zone.innerHTML="";
 }
 function renderSeason(){
@@ -10462,6 +10470,28 @@ body.v62-anniv-open #cgFab,body.v62-anniv-open #cgFabClose,body.v62-anniv-open #
   </div>
 </div>
 <style>
+/* ---------- v86 : 受賞お祝いジャジャーン＋HOMEお祝い帯 ---------- */
+.v86a-awards{font-size:16.5px;font-weight:800;line-height:1.85;margin:8px 0 2px}
+.v86a-band{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;font-size:15px;font-weight:800;line-height:1.6;color:var(--ink);background:var(--surface);border:2px solid #D92B3A;border-radius:14px;padding:12px 14px;margin:0 0 14px;cursor:pointer}
+.v86a-band-open{display:block;font-size:13px;font-weight:700;color:#D92B3A;margin-top:4px}
+</style>
+<div class="v60a" id="v86Award" hidden role="dialog" aria-modal="true" aria-labelledby="v86AwardTitle">
+  <div class="v60a-card" id="v86AwardCard">
+    <div class="v60a-confetti" id="v86AwardConfetti" aria-hidden="true"></div>
+    <div class="v60a-in">
+      <p class="v60a-kicker">🏆 CONGRATULATIONS 🏆</p>
+      <h2 class="v60a-title" id="v86AwardTitle">🏆 YEONJUNが AAA 2026 で2冠受賞！</h2>
+      <p class="v86a-awards">「Grand Presence of KPop」<br>「AAAベストミュージシャン」（ソロ部門）</p>
+      <div class="v60a-mv" id="v86AwardMv"></div>
+      <p class="v60a-song">披露曲：『조금 서툴러도 다시 (Baby Wassup?)』『Ice Cream (Earl Grey Ver.)』</p>
+      <div class="v60a-btns">
+        <button type="button" class="v60a-close" id="v86AwardClose">閉じる</button>
+        <button type="button" class="v60a-close" id="v86AwardHide">今日は表示しない</button>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
 /* ---------- v63 : ジャジャーン共通基盤・ラジオ集中・ガイド画像/音声 ---------- */
 .v63r-card{max-height:88vh;overflow-y:auto;text-align:left;--anniv-c:#45BDF2}
 .v63r-steps{margin:10px 0 4px;padding-left:22px;line-height:1.9;font-size:15px}
@@ -10635,6 +10665,52 @@ if(ev&&annivOverlay){
   });
   annivOverlay.addEventListener("click",function(e){if(e.target===annivOverlay&&current&&current.overlay===annivOverlay)advance("close");});
 }
+/* ===== v86：受賞お祝い（YEONJUN AAA 2026 2冠／表示期間 2026-12-05〜12-07 JST暦日／記念日の次・ラジオ集中の前） ===== */
+var AWARD_YT="atuEAU-cHUY";
+var awardOverlay=document.getElementById("v86Award");
+function awardInRange(){return KEY>="2026-12-05"&&KEY<="2026-12-07";}
+function openAward(){
+  var card=document.getElementById("v86AwardCard");
+  card.style.setProperty("--anniv-c","#D92B3A");
+  var mv=document.getElementById("v86AwardMv");
+  if(!mv.getAttribute("data-built")){
+    mv.setAttribute("data-built","1");
+    mv.innerHTML='<div class="v3-mv"><button type="button" class="v3-mv-face" aria-label="公式ステージ映像を再生する"><img class="v3-mv-img" src="https://i.ytimg.com/vi/'+AWARD_YT+'/hqdefault.jpg" alt="" loading="lazy"><span class="v3-mv-play" aria-hidden="true">▶</span><span class="v3-mv-cap">タップで再生</span></button></div><div style="text-align:center;margin-top:8px"><a class="v3-openbtn" href="https://www.youtube.com/watch?v='+AWARD_YT+'" target="_blank" rel="noopener">YouTubeで開く ›</a></div>';
+    var face=mv.querySelector(".v3-mv-face");
+    if(face){face.addEventListener("click",function(){
+      mv.innerHTML='<div class="v3-mv-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+AWARD_YT+'?autoplay=1&rel=0" title="公式ステージ映像" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    });}
+  }
+  if(!reduced){
+    var conf=document.getElementById("v86AwardConfetti");
+    var colors=["#D92B3A","#FFD814","#45BDF2","#FF9FB2","#7FE3D0"];
+    var html="";
+    for(var j=0;j<16;j++){
+      var sz=6+(j%4)*2;
+      var left=(3+((j*59)%92));
+      var dur=(2.8+((j*37)%20)/10).toFixed(1);
+      var delay=((j*53)%24)/10;
+      var rad=(j%3===0)?"50%":"2px";
+      html+='<span style="left:'+left+'%;width:'+sz+'px;height:'+sz+'px;border-radius:'+rad+';background:'+colors[j%colors.length]+';animation-duration:'+dur+'s;animation-delay:'+delay+'s"></span>';
+    }
+    conf.innerHTML=html;
+  }
+  showOverlay(awardOverlay);
+}
+function closeAward(action){
+  if(current&&current.id==="award-aaa2026"){advance(action);return;}
+  if(action==="hide")hideToday("award-aaa2026");
+  hideOverlay(awardOverlay,function(){document.body.classList.remove("v62-anniv-open");});
+}
+if(awardOverlay){
+  document.getElementById("v86AwardClose").addEventListener("click",function(){closeAward("close");});
+  document.getElementById("v86AwardHide").addEventListener("click",function(){closeAward("hide");});
+  awardOverlay.addEventListener("click",function(e){if(e.target===awardOverlay)closeAward("close");});
+  if(awardInRange()){
+    queue.push({id:"award-aaa2026",pri:2.5,overlay:awardOverlay,open:openAward});
+  }
+}
+window.MOA_openAward=function(){if(awardOverlay&&awardInRange()&&!resting())openAward();};
 /* ===== ラジオ集中（対象日の時間帯だけ） ===== */
 var radioOverlay=document.getElementById("v63Radio");
 (function(){
