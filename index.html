@@ -336,6 +336,9 @@ html[data-theme="station-blue"] #panel-vote{--gold:#947100;--gold-soft:#FFF6D8}
 dl.vt-spec{display:grid;grid-template-columns:92px 1fr;gap:5px 12px;margin:12px 0 4px;font-size:15.5px;line-height:1.75}
 dl.vt-spec dt{color:var(--ink-soft);font-weight:700}
 dl.vt-spec dd{margin:0;min-width:0;overflow-wrap:anywhere}
+html[data-fs="xlarge"] dl.vt-spec{grid-template-columns:1fr;gap:2px 0}
+html[data-fs="xlarge"] dl.vt-spec dt{margin-top:9px}
+html[data-fs="xlarge"] dl.vt-spec dt:first-child{margin-top:0}
 .vt-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
 .vt-day{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 7px;font-size:12.5px;line-height:1.55;min-height:96px;overflow-wrap:anywhere}
 .vt-day .vt-dow{font-family:"M PLUS Rounded 1c","Noto Sans KR",sans-serif;font-weight:800;font-size:14px;display:block;text-align:center;margin-bottom:4px}
@@ -2299,6 +2302,10 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
     <div class="vt-live-clock" id="vt-live-clock"></div>
   </div>
   <p class="vt-lead">投票は各公式アプリの中で、自分でタップして行います。このページは「今日は何を・どのアプリで・いつまでに」を迷わないための案内役です。全部やらなくて大丈夫。できる日に、できる分だけでOKです。</p>
+  <div class="vt-price-legend">
+    <p style="margin:0"><strong>料金の目安バッジ</strong>：投票で使うポイントが無料で集められるかどうかを、確認できているものにだけ付けています。<span class="vt-pc vt-pc-free">無料で可能</span> <span class="vt-pc vt-pc-both">無料分と有料分の両方がある</span> <span class="vt-pc vt-pc-paid">有料購入が必要</span></p>
+    <p style="margin:6px 0 0">「無料で可能」でも、広告視聴やミッションなどで集めるものがほとんどです。バッジがないものは、確認が取れていないため付けていません。</p>
+  </div>
 
   <div class="vt-card v35-memo-card">
     <h3 class="vt-card-title">メモ</h3>
@@ -2369,6 +2376,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
       <dt>期間</dt><dd>日曜 15:00 〜 水曜 11:00</dd>
       <dt>通貨</dt><dd>ハート（出席・広告で無料で貯められます）</dd>
     </dl>
+    <div class="vt-price"><div class="vt-price-row"><span class="vt-pc-app">coogoong</span><span class="vt-pc vt-pc-both">無料分と有料分の両方がある</span><span class="vt-pc-note">無料分は出席・広告・ミッションで獲得</span></div></div>
     <a class="vt-app-link vt-app-link-primary" href="https://open.coogoong.com" target="_blank" rel="noopener">coogoong アプリで開く →</a>
     <a class="vt-app-link vt-app-link-store" href="https://play.google.com/store/apps/details?id=com.contentsmadang.fancast" target="_blank" rel="noopener">まだ入れてない人はこちら（Google Play）</a>
     <a class="vt-app-link vt-app-link-store" href="https://apps.apple.com/jp/app/coogoong/id1641638840" target="_blank" rel="noopener">まだ入れてない人はこちら（App Store）</a>
@@ -2382,6 +2390,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
       <dt>生放送投票</dt><dd>土曜 15:15〜16:30。<strong>上位3組に入ったときだけ</strong>、最大5票</dd>
       <dt>通貨</dt><dd>Mubeat：事前投票は1票につき 3 Heart Beats。生放送投票はハートビート30個＝投票券1枚（150個＝5枚）。MUNIVERSE：1票＝Ad Lumy 60／Gold Lumy 50</dd>
     </dl>
+    <div class="vt-price"><div class="vt-price-row"><span class="vt-pc-app">Mubeat（事前投票）</span><span class="vt-pc vt-pc-free">無料で可能</span><span class="vt-pc-note">広告・ミッションで獲得</span></div><div class="vt-price-row"><span class="vt-pc-app">Mubeat（生放送投票）</span><span class="vt-pc vt-pc-both">無料分と有料分の両方がある</span><span class="vt-pc-note">投票券は無料ポイントと交換、または購入で入手</span></div><div class="vt-price-row"><span class="vt-pc-app">MUNIVERSE</span><span class="vt-pc vt-pc-both">無料分と有料分の両方がある</span><span class="vt-pc-note">無料分は広告・出席で獲得</span></div></div>
     <p class="vt-note">Mubeatではライブで放送も視聴できます。放送後は MUNIVERSE で STAGE M PICK（〜翌週木曜 12:00、Free Lumy で1日10票）もあります。</p>
     <a class="vt-app-link" href="https://play.google.com/store/apps/details?id=com.vlending.apps.mubeat" target="_blank" rel="noopener">Mubeat を Google Play で開く →</a>
     <a class="vt-app-link" href="https://apps.apple.com/jp/app/mubeat-k-pop%E3%83%95%E3%82%A1%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%A8%E3%81%A6/id1320789688" target="_blank" rel="noopener">Mubeat を App Store で開く →</a>
@@ -2395,6 +2404,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
       <dt>事前投票</dt><dd>LiNC ・ 月曜〜金曜。30P＝1票、1日最大10票。ポイントは広告ルーレットで貯める、有効期限180日</dd>
       <dt>生放送投票</dt><dd>HIGHER ・ 日曜の放送中のみ、最大5票。通貨はルビー</dd>
     </dl>
+    <div class="vt-price"><div class="vt-price-row"><span class="vt-pc-app">LiNC（事前投票）</span><span class="vt-pc vt-pc-both">無料分と有料分の両方がある</span><span class="vt-pc-note">無料分は広告ルーレットで獲得</span></div><div class="vt-price-row"><span class="vt-pc-app">HIGHER（生放送投票）</span><span class="vt-pc vt-pc-both">無料分と有料分の両方がある</span><span class="vt-pc-note">無料分は広告・デイリー訪問で獲得</span></div></div>
     <p class="vt-note">生放送投票は、放送が始まってから HIGHER のホームのバナーから入ります。1位候補に入っているときに投票できます。</p>
     <a class="vt-app-link" href="https://play.google.com/store/apps/details?id=io.stayge.youmeonapp" target="_blank" rel="noopener">LiNC を Google Play で開く →</a>
     <a class="vt-app-link" href="https://apps.apple.com/jp/app/id6467824343" target="_blank" rel="noopener">LiNC を App Store で開く →</a>
@@ -2410,6 +2420,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
       <dt>生放送投票</dt><dd>木曜の放送中</dd>
       <dt>通貨</dt><dd>MplePoint</dd>
     </dl>
+    <div class="vt-price"><div class="vt-price-row"><span class="vt-pc-app">Mnet Plus</span><span class="vt-pc vt-pc-free">無料で可能</span><span class="vt-pc-note">ポイント消費なし（ログインして投票）</span></div></div>
     <a class="vt-app-link vt-app-link-primary" href="https://www.mnetplus.world" target="_blank" rel="noopener">Mnet Plus アプリで開く →</a>
     <a class="vt-app-link vt-app-link-store" href="https://play.google.com/store/apps/details?id=world.mnetplus" target="_blank" rel="noopener">まだ入れてない人はこちら（Google Play）</a>
     <a class="vt-app-link vt-app-link-store" href="https://apps.apple.com/jp/app/mnet-plus/id6443405421" target="_blank" rel="noopener">まだ入れてない人はこちら（App Store）</a>
@@ -2422,6 +2433,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
       <dt>事前投票</dt><dd>金曜 20:00 〜 月曜 14:00</dd>
       <dt>通貨</dt><dd>チャムシム（出席・広告・クイズで貯められます）</dd>
     </dl>
+    <div class="vt-price"><div class="vt-price-row"><span class="vt-pc-app">IDOL CHAMP</span><span class="vt-pc vt-pc-both">無料分と有料分の両方がある</span><span class="vt-pc-note">無料分は出席・広告・クイズで獲得</span></div></div>
     <p class="vt-note">SHOW CHAMPIONの事前投票のほか、授賞式の投票（AAA人気賞・ソウル歌謡大賞など）にも使われます。</p>
     <a class="vt-app-link" href="https://play.google.com/store/apps/details?id=com.nwz.ichampclient" target="_blank" rel="noopener">IDOL CHAMP を Google Play で開く →</a>
     <a class="vt-app-link" href="https://apps.apple.com/jp/app/idolchamp/id1185735018" target="_blank" rel="noopener">IDOL CHAMP を App Store で開く →</a>
@@ -2433,6 +2445,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
       <dt>投票アプリ</dt><dd>BIGC</dd>
       <dt>メモ</dt><dd>TXTの出演は最近なく、優先度は低めです。出演が決まったら公式告知を確認してください。</dd>
     </dl>
+    <div class="vt-price"><div class="vt-price-row"><span class="vt-pc-app">BIGC</span><span class="vt-pc vt-pc-both">無料分と有料分の両方がある</span><span class="vt-pc-note">無料分は広告・出席で獲得</span></div></div>
   </div>
 
   <p class="vt-section-label">授賞式の投票アプリ</p>
@@ -2443,6 +2456,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
       <dt>主な対象</dt><dd>Golden Disc Awards 人気賞などの人気投票</dd>
       <dt>メモ</dt><dd>投票期間が始まったら、予定・締切と今日のミッションでも案内します</dd>
     </dl>
+    <div class="vt-price"><div class="vt-price-row"><span class="vt-pc-app">最愛ドル（CHOEAEDOL）</span><span class="vt-pc vt-pc-free">無料で可能</span><span class="vt-pc-note">出席・広告などで獲得</span></div></div>
     <p class="vt-note">Golden Disc Awards 人気賞の投票は、このアプリで行われるとアプリの案内で示されています。開始日はファンの間では12月8日と言われていますが、公式の発表はまだ確認できていません。投票が始まる前に、アプリ内と公式の告知で確認してください。</p>
     <a class="vt-app-link" href="https://play.google.com/store/apps/details?id=net.ib.mn" target="_blank" rel="noopener">最愛ドル（CHOEAEDOL）を Google Play で開く →</a>
     <a class="vt-app-link" href="https://apps.apple.com/jp/app/id1131995698" target="_blank" rel="noopener">最愛ドル（CHOEAEDOL）を App Store で開く →</a>
@@ -2454,6 +2468,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
       <dt>主な対象</dt><dd>THE FACT MUSIC AWARDS（TMA）の公式投票</dd>
       <dt>メモ</dt><dd>投票期間が始まったら、予定・締切と今日のミッションでも案内します</dd>
     </dl>
+    <div class="vt-price"><div class="vt-price-row"><span class="vt-pc-app">FAN N STAR</span><span class="vt-pc vt-pc-both">無料分と有料分の両方がある</span><span class="vt-pc-note">無料分は出席・記事閲覧で獲得</span></div></div>
     <a class="vt-app-link" href="https://play.google.com/store/apps/details?id=kr.co.tf.starwars" target="_blank" rel="noopener">FAN N STAR を Google Play で開く →</a>
     <a class="vt-app-link" href="https://apps.apple.com/jp/app/id1201049037" target="_blank" rel="noopener">FAN N STAR を App Store で開く →</a>
   </div>
@@ -2464,6 +2479,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
       <dt>主な対象</dt><dd>AAA（Asia Artist Awards）などの人気投票</dd>
       <dt>メモ</dt><dd>2026年のAAAでは、事前投票にこのアプリが使われました。投票期間が始まったら、予定・締切と今日のミッションでも案内します</dd>
     </dl>
+    <div class="vt-price"><div class="vt-price-row"><span class="vt-pc-app">Starpoll</span><span class="vt-pc vt-pc-free">無料で可能</span><span class="vt-pc-note">ミッション・広告視聴で獲得</span></div></div>
     <a class="vt-app-link" href="https://play.google.com/store/apps/details?id=com.mt.starpoll" target="_blank" rel="noopener">Starpoll を Google Play で開く →</a>
     <a class="vt-app-link" href="https://apps.apple.com/jp/app/id1478246901" target="_blank" rel="noopener">Starpoll を App Store で開く →</a>
   </div>
@@ -9251,6 +9267,16 @@ window.addEventListener("pageshow",function(ev){if(ev.persisted){msgs.innerHTML=
 .v3-nb-body{margin:0}
 .v3-acc summary{cursor:pointer;font-weight:700;margin-top:6px}
 .v3-badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;vertical-align:2px}
+.vt-price{margin:10px 0 2px}
+.vt-price-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0}
+.vt-pc-app{font-weight:700;font-size:13.5px}
+.vt-pc{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.vt-pc-free{background:#E3F4EE;color:#2F7A68;border:1px solid #16B5A3}
+.vt-pc-both{background:#EAF4FB;color:#2F6F9E;border:1px solid #45BDF2}
+.vt-pc-paid{background:#FFF6D8;color:#8A6D1F;border:1px solid #FFD814}
+.vt-pc-ev{background:#F1F5F4;color:#5B6B67;border:1px solid #CBEAE5}
+.vt-pc-note{font-size:12.5px;color:var(--ink-soft)}
+.vt-price-legend{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:12px 0;font-size:14.5px;line-height:1.75}
 .v3-b-official{background:#E3F4EE;color:#2F7A68;border:1px solid #16B5A3}
 .v3-b-fan{background:#FFF6D8;color:#8A6D1F;border:1px solid #FFD814}
 .v3-b-sample{background:#F1F5F4;color:#5B6B67;border:1px solid #CBEAE5}
