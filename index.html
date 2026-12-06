@@ -3251,6 +3251,62 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
 <section class="panel" id="panel-stream" role="tabpanel" aria-labelledby="tab-panel-stream" tabindex="0" hidden>
   <h2 id="sec-stream">スミン</h2>
   <p class="sec-lede">スミン（音楽配信サービスで曲を再生する応援）の、各サービスの公式トップページへのリンクです。</p>
+  <!-- ===== v98：再生の行き先マップ（G・案B）ここから ===== -->
+  <style>
+  .v98-map{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:12px 0 16px}
+  .v98-map-title{margin:0 0 6px;font-size:17px}
+  .v98-map-lede{margin:0;line-height:1.75}
+  .v98-map-h{margin:14px 0 5px;font-size:15px;color:var(--accent-ink)}
+  .v98-map-list{margin:0;padding-left:1.25em;line-height:1.8}
+  .v98-map-list li{margin:5px 0}
+  .v98-chip{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap;vertical-align:2px}
+  .v98-chip-official{background:#E3F4EE;color:#2F7A68;border:1px solid #16B5A3}
+  .v98-chip-checking{background:#F1F5F4;color:#5B6B67;border:1px solid #CBEAE5}
+  .v98-chip-unknown{background:#F1F5F4;color:#5B6B67;border:1px solid #CBEAE5}
+  .v98-map-note{margin:12px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+  </style>
+  <div class="v98-map" id="v98StreamMap">
+    <h3 class="v98-map-title">🗺 再生の行き先マップ</h3>
+    <p class="v98-map-lede">どのサービスで再生すると、どのチャートや点数に関係するかを、確認できた範囲でまとめました。条件によって数えられない場合もあるので、「再生すれば必ず加算される」ものではありません。</p>
+    <h4 class="v98-map-h">Circle Chart（韓国）</h4>
+    <ul class="v98-map-list">
+      <li><span class="v98-chip v98-chip-official">公式確認済み</span> デジタル系チャート（デジタル総合・ストリーミングなど）の集計対象として、公式FAQに Melon／Bugs／Genie／FLO／VIBE／Spotify が明記されています。ただし、再生回数がそのまま点数になるわけではなく、サービス商品ごとの加重が入ります。</li>
+      <li><span class="v98-chip v98-chip-checking">確認中</span> Spotify（2021年12月から）と Apple Music（2022年7月から）も、デジタル系チャートに反映されていると整理されています。反映されるのは韓国国内の利用分のみとされています。</li>
+      <li><span class="v98-chip v98-chip-checking">確認中</span> グローバルK-POPチャートのデータ提供元は、Spotify／Apple Music／YouTube／Melon／VIBE／Genie／FLO／Bugs と整理されています。</li>
+      <li><span class="v98-chip v98-chip-official">公式確認済み</span> 音源の「贈り物（プレゼント）」の受け渡しは、Circle Chartには反映されません。</li>
+      <li><span class="v98-chip v98-chip-checking">確認中</span> 無音（ミュート）再生はチャートデータに含めないと、KMCAが発表したとされています。</li>
+    </ul>
+    <h4 class="v98-map-h">韓国の音楽番組の点数（SBS『人気歌謡』のSNS指標）</h4>
+    <ul class="v98-map-list">
+      <li><span class="v98-chip v98-chip-official">公式確認済み</span> 対象になるのは、YouTubeの公式MVの再生数だけです（全体の20％・満点2,000点）。YouTube Musicや音源だけの動画は対象外で、再生数から点数への換算式は公開されていません。</li>
+    </ul>
+    <h4 class="v98-map-h">Billboard Japan（Hot 100）</h4>
+    <ul class="v98-map-list">
+      <li><span class="v98-chip v98-chip-official">公式確認済み</span> ストリーミング指標の対象は、LINE MUSIC／Apple Music／Spotify／Amazon Music／AWA／auミュージックパス／KKBOX／Rakuten Music などの再生回数に、dヒッツと YouTube Music の再生回数を合わせたものです。一部のサービスでは無料／有料で係数を分けて集計するため、単純な再生回数の合算にはなりません。</li>
+      <li><span class="v98-chip v98-chip-official">公式確認済み</span> 動画再生指標で数えられるのは、YouTubeの公式MVの再生だけです。日本国内の再生を週単位（月〜日）で集計します。YouTube Music Premium会員の再生は比重が高く数えられ、動画のバックグラウンド再生はオーディオストリーミングとして集計されます。</li>
+    </ul>
+    <h4 class="v98-map-h">Spotifyチャート</h4>
+    <ul class="v98-map-list">
+      <li><span class="v98-chip v98-chip-official">公式確認済み</span> Spotifyでの再生がチャートに反映されるのは、公式フィルタを通過した分だけです。すべての再生が対象になるわけではなく、チャートの数値とアプリに表示される再生数が違うことがあります。</li>
+      <li><span class="v98-chip v98-chip-official">公式確認済み</span> 30秒以上再生されると、1ストリームとして数えられます（Spotify for Artistsの定義です）。</li>
+    </ul>
+    <h4 class="v98-map-h">YouTube Charts（Top Songs）</h4>
+    <ul class="v98-map-list">
+      <li><span class="v98-chip v98-chip-official">公式確認済み</span> 公式MVと、公式音源を使ったユーザー生成動画、リリックビデオの再生数を合わせたチャートです。有料広告による再生は数えられません。</li>
+      <li><span class="v98-chip v98-chip-unknown">未確認</span> 「30秒以上見ないと数えられない」という説は、公式では確認できていません（Spotifyの定義との混同の可能性があります）。</li>
+    </ul>
+    <h4 class="v98-map-h">Billboard（米国）</h4>
+    <ul class="v98-map-list">
+      <li><span class="v98-chip v98-chip-official">公式確認済み</span> YouTubeのデータは、2026年1月16日以降、米国のBillboardチャートに提供されていません。2026年中はYouTubeの再生が米国Billboardに反映されることはありません（2027年から復帰予定と発表されています）。</li>
+      <li><span class="v98-chip v98-chip-unknown">未確認</span> Spotifyなど個別サービスの再生が、そのまま米国Billboardに加算されるという形の公式説明は確認できていません（集計はLuminate経由とされています）。</li>
+    </ul>
+    <h4 class="v98-map-h">再生では動かないもの：Hanteo Chart</h4>
+    <ul class="v98-map-list">
+      <li><span class="v98-chip v98-chip-official">公式確認済み</span> Hanteo Chartは、CDなどの音盤の売上を集計するチャートです。再生回数の行き先ではないので、スミンで初動（音盤の売上）は動きません。</li>
+    </ul>
+    <p class="v98-map-note">分からないことは「確認中」「未確認」のままにしています。新しい公式情報が確認できたら更新します。（2026-12-03確認）</p>
+  </div>
+  <!-- ===== v98：再生の行き先マップ ここまで ===== -->
   <div class="link-grid">
     <a class="link-btn" href="https://www.melon.com" target="_blank" rel="noopener">Melon<span class="ext" aria-hidden="true">↗</span></a>
     <a class="link-btn" href="https://www.genie.co.kr" target="_blank" rel="noopener">Genie<span class="ext" aria-hidden="true">↗</span></a>
@@ -3262,7 +3318,7 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
   </div>
   <div class="note">
     <span class="tag">💡 スミンのポイント</span>
-    韓国の音楽番組の点数に効くのは有料パスのスミンです。公式MVの再生はYouTubeで。
+    音楽番組の点数には、韓国の音源チャートの成績が関係します。どの再生がどのチャートに効くかは、上の『再生の行き先マップ』にまとめました。公式MVの再生はYouTubeで。
   </div>
   <!-- 作り直し試作 v3：公式仕様とファン推奨の分離 -->
   <div class="note v3-okbox">
