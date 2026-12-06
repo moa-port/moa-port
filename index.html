@@ -10741,6 +10741,7 @@ body.v62-anniv-open #cgFab,body.v62-anniv-open #cgFabClose,body.v62-anniv-open #
       <h2 class="v60a-title" id="v108AwardTitle">🏆 TXTが AAA 2026 で大賞受賞！</h2>
       <p class="v86a-awards">大賞「今年の歌手（Artist of the Year）」<br>「AAAベストボーカルパフォーマンス」</p>
       <p class="v60a-song">AAA 2026 Day 2（2026年12月6日・台湾 高雄）で、TXTが大賞を含む2冠を達成しました。</p>
+      <div class="v60a-mv" id="v108AwardMv"></div>
       <div class="v60a-btns">
         <button type="button" class="v60a-close" id="v108AwardClose">閉じる</button>
         <button type="button" class="v60a-close" id="v108AwardHide">今日は表示しない</button>
@@ -10969,11 +10970,22 @@ if(awardOverlay){
 }
 window.MOA_openAward=function(){if(awardOverlay&&awardInRange()&&!resting())openAward();};
 /* ===== v108：受賞お祝い（TXT AAA 2026 大賞「今年の歌手」＋ベストボーカルパフォーマンス／表示期間 2026-12-06〜12-08 JST暦日／YEONJUN受賞の次） ===== */
+/* v110：公式ステージ映像 FfURKbH-imQ（StarNews「[#AAA2026] TOMORROW X TOGETHER | Full Stage Cam」、2026-12-07未明公開） */
+var AWARD2_YT="FfURKbH-imQ";
 var award2Overlay=document.getElementById("v108Award");
 function award2InRange(){return KEY>="2026-12-06"&&KEY<="2026-12-08";}
 function openAward2(){
   var card=document.getElementById("v108AwardCard");
   card.style.setProperty("--anniv-c","#16B5A3");
+  var mv2=document.getElementById("v108AwardMv");
+  if(mv2&&!mv2.getAttribute("data-built")){
+    mv2.setAttribute("data-built","1");
+    mv2.innerHTML='<div class="v3-mv"><button type="button" class="v3-mv-face" aria-label="公式ステージ映像を再生する"><img class="v3-mv-img" src="https://i.ytimg.com/vi/'+AWARD2_YT+'/hqdefault.jpg" alt="" loading="lazy"><span class="v3-mv-play" aria-hidden="true">▶</span><span class="v3-mv-cap">タップで再生</span></button></div><div style="text-align:center;margin-top:8px"><a class="v3-openbtn" href="https://www.youtube.com/watch?v='+AWARD2_YT+'" target="_blank" rel="noopener">YouTubeで開く ›</a></div>';
+    var face2=mv2.querySelector(".v3-mv-face");
+    if(face2){face2.addEventListener("click",function(){
+      mv2.innerHTML='<div class="v3-mv-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+AWARD2_YT+'?autoplay=1&rel=0" title="公式ステージ映像" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    });}
+  }
   if(!reduced){
     var conf=document.getElementById("v108AwardConfetti");
     var colors=["#16B5A3","#FFD814","#45BDF2","#FF9FB2","#7FE3D0"];
