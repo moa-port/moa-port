@@ -1619,6 +1619,7 @@ html[data-theme="perfect-storm"] #cgFabCall{background:#5B84B8}
     <h2 style="margin-top:26px"><span class="no">✓</span>今日はコレ</h2>
     <p class="sec-lede">今日やることから、いちばん大事な1〜2個だけ出しています。終わったら「今日はこれでOK」で閉じて大丈夫です。全タスクは「カムバの歩き方」と「今日のミッション」にあります（全体の戦況は作戦室で見られます）。</p>
     <div id="v3Tasks"></div>
+    <div id="v97PointNote" hidden><button type="button" class="v97-note-btn" data-goto="panel-myactivity"></button></div>
 
     <div class="v3-card v3-pace" id="v3Pace" style="display:none">
       <h3 class="v3-h3">PACE ・ 参考換算</h3>
@@ -3724,6 +3725,13 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
     <label class="v3-label" for="v35FreeMemoMa">自由メモ</label>
     <textarea class="v35-memo-field" id="v35FreeMemoMa" placeholder="忘れたくないことを1行で"></textarea>
     <p class="v3-small">入力すると自動で保存されます。この端末の中だけに保存されます（登録なし・外部送信なし）。</p>
+  </div>
+  <div class="v97-points">
+    <h3 class="v97-points-title">投票ポイントのメモ</h3>
+    <p class="v97-points-note">各アプリのポイント残高と失効日を、自分で記録しておく場所です。残高はアプリと自動で連携しません。自分で見て書いた数字です。記録はこの端末の中だけに保存されます。</p>
+    <div id="v97PointRows"></div>
+    <p class="v97-empty" id="v97PointEmpty">まだ記録がありません</p>
+    <button type="button" class="v97-add" id="v97PointAdd">＋ ポイントを記録する</button>
   </div>
   <div class="ma-body" id="maBody"></div>
   <div class="ma-sheet-wrap" id="maSheetWrap" hidden><div class="ma-sheet" id="maSheet" role="dialog" aria-modal="true"></div></div>
@@ -11183,5 +11191,159 @@ html[data-fs="xlarge"] .v77-navrow3 .v76-navbtn{font-size:10.5px;letter-spacing:
 .v78-lg-label{font-weight:700;color:var(--ink)}
 .v84-vid-note{font-size:12px;color:var(--sub);margin:2px 0 10px;line-height:1.6}
 </style>
+<style>
+.v97-points{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0;box-shadow:var(--shadow)}
+.v97-points-title{margin:0 0 4px;font-size:16px;color:var(--ink)}
+.v97-points-note{margin:0 0 10px;font-size:13px;line-height:1.6;color:var(--ink-soft)}
+.v97-empty{margin:6px 0;font-size:13px;color:var(--ink-soft)}
+.v97-add{margin-top:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-size:14px;cursor:pointer}
+.v97-row{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--surface)}
+.v97-fields{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.v97-field{display:flex;flex-direction:column;gap:2px;flex:1 1 120px;min-width:110px}
+.v97-field label{font-size:11px;color:var(--ink-soft)}
+.v97-field select,.v97-field input{width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:14px}
+.v97-del{flex:0 0 auto;padding:7px 12px;border-radius:8px;border:1px solid var(--danger);background:var(--danger-soft);color:var(--danger);font-size:13px;cursor:pointer}
+.v97-rule{margin-top:8px;font-size:12px;line-height:1.6;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v97-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.v97-chip-warn{border-color:var(--danger);color:var(--danger);background:var(--danger-soft)}
+#v97PointNote[hidden]{display:none}
+#v97PointNote{margin:10px 0}
+.v97-note-btn{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;line-height:1.6;box-shadow:var(--shadow);cursor:pointer}
+</style>
+<script>
+(function(){
+try{
+var V97_PRESETS=[
+{app:"Mubeat",curs:[
+{name:"Heart Beats",rule:"獲得日から90日で失効します",kind:"公式確認済み"},
+{name:"Star Beats",rule:"失効について情報が食い違っているため確認中です",kind:"確認中"},
+{name:"生放送投票券",rule:"獲得日から30日で失効します",kind:"公式確認済み"}]},
+{app:"IDOL CHAMP",curs:[
+{name:"Time Chamsim",rule:"獲得した月の末日まで有効です",kind:"公式確認済み"},
+{name:"Ruby Chamsim",rule:"失効について情報が食い違っているため確認中です",kind:"確認中"},
+{name:"Star Chamsim",rule:"失効しません（無期限）",kind:"公式確認済み"}]},
+{app:"Mnet Plus",curs:[
+{name:"MplePoint",rule:"有料で購入した分は購入日から5年有効です。無料分はイベントごとに異なります",kind:"公式確認済み"}]},
+{app:"coogoong",curs:[
+{name:"Blue Heart",rule:"獲得日から30日で失効します（ミッション経路で獲得した分は60日）",kind:"ファン共有情報"},
+{name:"Gold Heart",rule:"失効しません（無期限）",kind:"ファン共有情報"},
+{name:"Silver Heart",rule:"失効について情報が食い違っているため確認中です",kind:"確認中"}]},
+{app:"MUNIVERSE",curs:[
+{name:"Free Lumy",rule:"獲得日から30日で失効します",kind:"ファン共有情報"},
+{name:"Ad Lumy",rule:"獲得日から60日で失効します",kind:"ファン共有情報"},
+{name:"Gold Lumy",rule:"失効しません（無期限）",kind:"ファン共有情報"}]},
+{app:"LiNC",curs:[
+{name:"ファンポイント",rule:"取得日から180日で失効します",kind:"ファン共有情報"}]},
+{app:"HIGHER",curs:[
+{name:"ルビー",rule:"失効について情報が食い違っているため確認中です",kind:"確認中"},
+{name:"ダイヤモンド",rule:"失効しません（無期限）",kind:"ファン共有情報"}]},
+{app:"最愛ドル（CHOEAEDOL）",curs:[
+{name:"Ever Hearts",rule:"失効しません（無期限）",kind:"公式確認済み"}]},
+{app:"FAN N STAR",curs:[
+{name:"Yellow Star",rule:"獲得日から15日で失効します",kind:"ファン共有情報"}]},
+{app:"BIGC",curs:[
+{name:"ROYAL GEM",rule:"購入日から1年で失効します",kind:"公式確認済み"},
+{name:"FREE GEM",rule:"獲得日から30日で失効します",kind:"公式確認済み"}]},
+{app:"Starpoll",curs:[
+{name:"ポイント",rule:"有効期限は確認できていません",kind:"未確認"}]}
+];
+var V97_KEY="moa-points-v1";
+function v97FindApp(nm){for(var i=0;i<V97_PRESETS.length;i++){if(V97_PRESETS[i].app===nm)return V97_PRESETS[i];}return null;}
+function v97FindCur(ae,nm){if(!ae)return null;for(var i=0;i<ae.curs.length;i++){if(ae.curs[i].name===nm)return ae.curs[i];}return null;}
+function v97Load(){try{var raw=localStorage.getItem(V97_KEY);if(!raw)return[];var d=JSON.parse(raw);if(d&&Object.prototype.toString.call(d.rows)==="[object Array]")return d.rows;return[];}catch(e){return[];}}
+var v97Rows=v97Load();
+for(var ni=0;ni<v97Rows.length;ni++){var nr=v97Rows[ni];var nae=v97FindApp(nr.app);if(!nae){nr.app=V97_PRESETS[0].app;nae=V97_PRESETS[0];}if(!v97FindCur(nae,nr.cur))nr.cur=nae.curs[0].name;if(typeof nr.bal!=="string")nr.bal=(nr.bal==null?"":String(nr.bal));if(typeof nr.exp!=="string")nr.exp="";}
+function v97Save(){try{localStorage.setItem(V97_KEY,JSON.stringify({rows:v97Rows}));}catch(e){}}
+var rowsEl=document.getElementById("v97PointRows");
+var emptyEl=document.getElementById("v97PointEmpty");
+var addBtn=document.getElementById("v97PointAdd");
+function v97RenderNote(){
+  var note=document.getElementById("v97PointNote");
+  if(!note)return;
+  var btn=note.querySelector("button");
+  if(!btn)return;
+  var now=new Date();
+  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var best=null;
+  for(var i=0;i<v97Rows.length;i++){
+    var row=v97Rows[i];
+    if(!row.exp)continue;
+    var meta=v97FindCur(v97FindApp(row.app),row.cur);
+    if(!meta)continue;
+    if(meta.kind!=="公式確認済み"&&meta.kind!=="ファン共有情報")continue;
+    var parts=String(row.exp).split("-");
+    if(parts.length!==3)continue;
+    var exp=new Date(parseInt(parts[0],10),parseInt(parts[1],10)-1,parseInt(parts[2],10));
+    if(isNaN(exp.getTime()))continue;
+    var diff=Math.round((exp.getTime()-today.getTime())/86400000);
+    if(diff<-7||diff>7)continue;
+    if(!best||Math.abs(diff)<Math.abs(best.diff))best={row:row,diff:diff,exp:exp};
+  }
+  if(!best){note.hidden=true;return;}
+  var mm=best.exp.getMonth()+1;
+  var dd=best.exp.getDate();
+  var txt;
+  if(best.diff>=0){txt="ポイントのメモ："+best.row.app+"の"+best.row.cur+"が、あと"+best.diff+"日で失効します（"+mm+"月"+dd+"日まで）。自分で記録したメモです。";}
+  else{txt="ポイントのメモ："+best.row.app+"の"+best.row.cur+"の失効日（"+mm+"月"+dd+"日）を過ぎています。自分で記録したメモです。";}
+  btn.textContent=txt;
+  note.hidden=false;
+}
+function v97Render(){
+  if(!rowsEl)return;
+  rowsEl.innerHTML="";
+  if(emptyEl)emptyEl.style.display=v97Rows.length?"none":"";
+  v97Rows.forEach(function(row,idx){
+    var ae=v97FindApp(row.app);
+    var wrap=document.createElement("div");wrap.className="v97-row";
+    var fields=document.createElement("div");fields.className="v97-fields";
+    var fApp=document.createElement("div");fApp.className="v97-field";
+    var lApp=document.createElement("label");lApp.textContent="アプリ";
+    var sApp=document.createElement("select");sApp.className="v97-app";
+    V97_PRESETS.forEach(function(p){var o=document.createElement("option");o.value=p.app;o.textContent=p.app;sApp.appendChild(o);});
+    sApp.value=row.app;
+    sApp.addEventListener("change",function(){row.app=sApp.value;var na=v97FindApp(row.app);row.cur=na.curs[0].name;v97Save();v97Render();});
+    fApp.appendChild(lApp);fApp.appendChild(sApp);fields.appendChild(fApp);
+    var fCur=document.createElement("div");fCur.className="v97-field";
+    var lCur=document.createElement("label");lCur.textContent="ポイントの種類";
+    var sCur=document.createElement("select");sCur.className="v97-cur";
+    if(ae)ae.curs.forEach(function(c){var o=document.createElement("option");o.value=c.name;o.textContent=c.name;sCur.appendChild(o);});
+    sCur.value=row.cur;
+    sCur.addEventListener("change",function(){row.cur=sCur.value;v97Save();v97Render();});
+    fCur.appendChild(lCur);fCur.appendChild(sCur);fields.appendChild(fCur);
+    var fBal=document.createElement("div");fBal.className="v97-field";
+    var lBal=document.createElement("label");lBal.textContent="残高";
+    var iBal=document.createElement("input");iBal.type="number";iBal.min="0";iBal.inputMode="numeric";iBal.className="v97-bal";iBal.placeholder="例：120";iBal.value=row.bal;
+    iBal.addEventListener("input",function(){row.bal=iBal.value;v97Save();v97RenderNote();});
+    iBal.addEventListener("change",function(){row.bal=iBal.value;v97Save();v97RenderNote();});
+    fBal.appendChild(lBal);fBal.appendChild(iBal);fields.appendChild(fBal);
+    var fExp=document.createElement("div");fExp.className="v97-field";
+    var lExp=document.createElement("label");lExp.textContent="失効日";
+    var iExp=document.createElement("input");iExp.type="date";iExp.className="v97-exp";iExp.value=row.exp;
+    iExp.addEventListener("input",function(){row.exp=iExp.value;v97Save();v97RenderNote();});
+    iExp.addEventListener("change",function(){row.exp=iExp.value;v97Save();v97RenderNote();});
+    fExp.appendChild(lExp);fExp.appendChild(iExp);fields.appendChild(fExp);
+    var bDel=document.createElement("button");bDel.type="button";bDel.className="v97-del";bDel.textContent="削除";
+    bDel.addEventListener("click",function(){v97Rows.splice(idx,1);v97Save();v97Render();});
+    fields.appendChild(bDel);
+    wrap.appendChild(fields);
+    var meta=v97FindCur(ae,row.cur);
+    if(meta){
+      var rule=document.createElement("div");rule.className="v97-rule";
+      var rs=document.createElement("span");rs.textContent=meta.rule;
+      var chip=document.createElement("span");chip.className="v97-chip"+((meta.kind==="確認中"||meta.kind==="未確認")?" v97-chip-warn":"");chip.textContent=meta.kind;
+      rule.appendChild(rs);rule.appendChild(chip);
+      wrap.appendChild(rule);
+    }
+    rowsEl.appendChild(wrap);
+  });
+  v97RenderNote();
+}
+if(addBtn)addBtn.addEventListener("click",function(){v97Rows.push({app:V97_PRESETS[0].app,cur:V97_PRESETS[0].curs[0].name,bal:"",exp:""});v97Save();v97Render();});
+var noteBtn=document.querySelector("#v97PointNote button");
+if(noteBtn)noteBtn.addEventListener("click",function(){var mb=document.getElementById("maOpenBtn");if(mb)mb.click();});
+v97Render();
+}catch(e){}
+})();
+</script>
 </body>
 </html>
