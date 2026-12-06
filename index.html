@@ -9808,8 +9808,14 @@ function renderNow(){
   if(g)g.addEventListener("click",function(){var tb=document.getElementById("tab-panel-vote");if(tb)tb.click();});
   return;
  }
- /* v86: お祝い帯（YEONJUN AAA 2026 2冠／2026-12-05〜12-07 JST暦日／窓が開いていない時だけ） */
+ /* v86: お祝い帯（窓が開いていない時だけ）／v108: TXT大賞（2026-12-06〜12-08 JST暦日）を優先表示 */
  var dk86=p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.date).padStart(2,"0");
+ if(dk86>="2026-12-06"&&dk86<="2026-12-08"){
+  zone.innerHTML='<button type="button" class="v86a-band v108a-band" id="v108AwardBand">🏆 TXTがAAA 2026で大賞「今年の歌手」を受賞！（ベストボーカルパフォーマンスとあわせて2冠）<span class="v86a-band-open">お祝いを見る ›</span></button>';
+  var ab2=document.getElementById("v108AwardBand");
+  if(ab2)ab2.addEventListener("click",function(){if(typeof window.MOA_openAward2==="function")window.MOA_openAward2();});
+  return;
+ }
  if(dk86>="2026-12-05"&&dk86<="2026-12-07"){
   zone.innerHTML='<button type="button" class="v86a-band" id="v86AwardBand">🏆 YEONJUNがAAA 2026で2冠受賞！（Grand Presence of KPop／AAAベストミュージシャン）<span class="v86a-band-open">公式ステージ映像を見る ›</span></button>';
   var ab=document.getElementById("v86AwardBand");
@@ -10691,6 +10697,8 @@ body.v62-anniv-open #cgFab,body.v62-anniv-open #cgFabClose,body.v62-anniv-open #
 #v3NowZone{margin-top:10px}
 .v86a-band{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;font-size:15px;font-weight:800;line-height:1.6;color:var(--ink);background:var(--surface);border:2px solid #D92B3A;border-radius:14px;padding:12px 14px;margin:0 0 14px;cursor:pointer}
 .v86a-band-open{display:block;font-size:13px;font-weight:700;color:#D92B3A;margin-top:4px}
+.v108a-band{border-color:#16B5A3}
+.v108a-band .v86a-band-open{color:#0C7C78}
 </style>
 <div class="v60a" id="v86Award" hidden role="dialog" aria-modal="true" aria-labelledby="v86AwardTitle">
   <div class="v60a-card" id="v86AwardCard">
@@ -10704,6 +10712,21 @@ body.v62-anniv-open #cgFab,body.v62-anniv-open #cgFabClose,body.v62-anniv-open #
       <div class="v60a-btns">
         <button type="button" class="v60a-close" id="v86AwardClose">閉じる</button>
         <button type="button" class="v60a-close" id="v86AwardHide">今日は表示しない</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="v60a" id="v108Award" hidden role="dialog" aria-modal="true" aria-labelledby="v108AwardTitle">
+  <div class="v60a-card" id="v108AwardCard">
+    <div class="v60a-confetti" id="v108AwardConfetti" aria-hidden="true"></div>
+    <div class="v60a-in">
+      <p class="v60a-kicker">🏆 CONGRATULATIONS 🏆</p>
+      <h2 class="v60a-title" id="v108AwardTitle">🏆 TXTが AAA 2026 で大賞受賞！</h2>
+      <p class="v86a-awards">大賞「今年の歌手（Artist of the Year）」<br>「AAAベストボーカルパフォーマンス」</p>
+      <p class="v60a-song">AAA 2026 Day 2（2026年12月6日・台湾 高雄）で、TXTが大賞を含む2冠を達成しました。</p>
+      <div class="v60a-btns">
+        <button type="button" class="v60a-close" id="v108AwardClose">閉じる</button>
+        <button type="button" class="v60a-close" id="v108AwardHide">今日は表示しない</button>
       </div>
     </div>
   </div>
@@ -10928,6 +10951,42 @@ if(awardOverlay){
   }
 }
 window.MOA_openAward=function(){if(awardOverlay&&awardInRange()&&!resting())openAward();};
+/* ===== v108：受賞お祝い（TXT AAA 2026 大賞「今年の歌手」＋ベストボーカルパフォーマンス／表示期間 2026-12-06〜12-08 JST暦日／YEONJUN受賞の次） ===== */
+var award2Overlay=document.getElementById("v108Award");
+function award2InRange(){return KEY>="2026-12-06"&&KEY<="2026-12-08";}
+function openAward2(){
+  var card=document.getElementById("v108AwardCard");
+  card.style.setProperty("--anniv-c","#16B5A3");
+  if(!reduced){
+    var conf=document.getElementById("v108AwardConfetti");
+    var colors=["#16B5A3","#FFD814","#45BDF2","#FF9FB2","#7FE3D0"];
+    var html="";
+    for(var j=0;j<16;j++){
+      var sz=6+(j%4)*2;
+      var left=(3+((j*59)%92));
+      var dur=(2.8+((j*37)%20)/10).toFixed(1);
+      var delay=((j*53)%24)/10;
+      var rad=(j%3===0)?"50%":"2px";
+      html+='<span style="left:'+left+'%;width:'+sz+'px;height:'+sz+'px;border-radius:'+rad+';background:'+colors[j%colors.length]+';animation-duration:'+dur+'s;animation-delay:'+delay+'s"></span>';
+    }
+    conf.innerHTML=html;
+  }
+  showOverlay(award2Overlay);
+}
+function closeAward2(action){
+  if(current&&current.id==="award-aaa2026-txt"){advance(action);return;}
+  if(action==="hide")hideToday("award-aaa2026-txt");
+  hideOverlay(award2Overlay,function(){document.body.classList.remove("v62-anniv-open");});
+}
+if(award2Overlay){
+  document.getElementById("v108AwardClose").addEventListener("click",function(){closeAward2("close");});
+  document.getElementById("v108AwardHide").addEventListener("click",function(){closeAward2("hide");});
+  award2Overlay.addEventListener("click",function(e){if(e.target===award2Overlay)closeAward2("close");});
+  if(award2InRange()){
+    queue.push({id:"award-aaa2026-txt",pri:2.6,overlay:award2Overlay,open:openAward2});
+  }
+}
+window.MOA_openAward2=function(){if(award2Overlay&&award2InRange()&&!resting())openAward2();};
 /* ===== ラジオ集中（対象日の時間帯だけ） ===== */
 var radioOverlay=document.getElementById("v63Radio");
 (function(){
