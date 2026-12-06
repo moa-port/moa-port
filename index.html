@@ -11529,5 +11529,46 @@ v101Render();
 }catch(e){}
 })();
 </script>
+<script>
+/* ---------- v103 : YouTubeサムネイル読み込み失敗時の保険（独立ブロック） ----------
+   ytimg のサムネイル画像が読み込めなかった場合、ブラウザのリンク切れアイコンが
+   利用者に見えないよう、その画像だけを透明化する（再生ボタン・キャプションは残す）。
+   既存のMV構築コードには触らず、capture フェーズの一括ハンドラーで現在・将来分をカバーする。 */
+(function(){
+  function hideBroken(img){
+    try{ img.style.opacity="0"; }catch(e){}
+  }
+  function isThumb(img){
+    try{
+      if(!img||img.tagName!=="IMG"){return false;}
+      var cls=(typeof img.className==="string")?img.className:"";
+      var src=img.getAttribute("src")||"";
+      return cls.indexOf("v3-mv-img")!==-1||src.indexOf("ytimg")!==-1;
+    }catch(e){return false;}
+  }
+  try{
+    document.addEventListener("error",function(ev){
+      try{
+        var t=ev&&ev.target;
+        if(isThumb(t)){hideBroken(t);}
+      }catch(e){}
+    },true);
+  }catch(e){}
+  /* スクリプト登録前に読み込みが終わって失敗していた画像への追い掃除 */
+  function sweep(){
+    try{
+      var imgs=document.querySelectorAll("img");
+      for(var i=0;i<imgs.length;i++){
+        var im=imgs[i];
+        if(isThumb(im)&&im.complete&&im.naturalWidth===0){hideBroken(im);}
+      }
+    }catch(e){}
+  }
+  try{
+    if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",sweep);}else{sweep();}
+    window.addEventListener("load",sweep);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
