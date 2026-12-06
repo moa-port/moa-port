@@ -3777,7 +3777,6 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
   <p class="ma-lede">わたしの応援の記録を見る場所です。データはこの端末の中だけに保存されます。</p>
   <p class="v30-mapbtn-wrap"><button type="button" class="v30-mapbtn" id="maMapBtn">🗺 アプリの地図</button></p>
  <div class="ma-topbtns">
-    <button type="button" class="ma-tbtn" data-act="go-myhome">⌂ MY HOMEへ</button>
     <button type="button" class="ma-tbtn" data-act="exit">🏠 PORTのHOMEへ戻る</button>
     <button type="button" class="ma-tbtn primary" data-act="open-add">＋ 追加</button>
   </div>
@@ -3790,6 +3789,7 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
     <button type="button" class="ma-navbtn" data-act="nav" data-screen="settings">データ管理</button>
   </nav>
   <div class="ma-banner" id="maBanner" hidden></div>
+  <div class="ma-body" id="maBody"></div>
   <div class="v35-ma-memo">
     <h3 class="v35-ma-memo-title">メモ</h3>
     <p class="v35-ma-memo-note">投票タブのメモと同じ内容です（片方で書くと、もう片方にも反映されます）。</p>
@@ -3831,7 +3831,6 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
       </div>
     </div>
   </div>
-  <div class="ma-body" id="maBody"></div>
   <div class="ma-sheet-wrap" id="maSheetWrap" hidden><div class="ma-sheet" id="maSheet" role="dialog" aria-modal="true"></div></div>
   <div class="ma-confirm-wrap" id="maConfirmWrap" hidden><div class="ma-confirm" id="maConfirm" role="alertdialog" aria-modal="true"></div></div>
   <button type="button" class="home-back-btn" data-home-btn>🏠 HOMEへ戻る</button>
@@ -3997,7 +3996,7 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
 <p>MY ACTIVITY へは、HOME の「アプリの地図」にある「MY ACTIVITY」のボタンから入れます。「予定・締切」タブの「＋ MY ACTIVITYに追加」から開くこともできます。</p>
 <img width="460" height="1021" class="gd-img" loading="lazy" alt="HOME の下部（作戦室・今日は休むのボタンと、お祝いの窓）" data-gdimg="k15">
 <img width="460" height="1021" class="gd-img" loading="lazy" alt="MY ACTIVITY の最初の画面（MY HOME）" data-gdimg="k9">
-<p>MY ACTIVITY の中では、上の方に「⌂ MY HOMEへ」「🏠 PORTのHOMEへ戻る」のボタンがあります。画面は、MY HOME、REVIEW、データ管理の3つです。ほかにメモがあります。</p>
+<p>MY ACTIVITY の中では、上の方に「🏠 PORTのHOMEへ戻る」のボタンがあります。画面は、MY HOME、REVIEW、データ管理の3つです。ほかにメモがあります。</p>
 <hr class="gd-hr">
 <h3 class="gd-h" id="gd-b-ch2">第2章：画面ごとの使い方</h3>
 <h4 class="gd-h">2-1. HOME</h4>
@@ -4071,7 +4070,7 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
 <h4 class="gd-h">2-14. MY ACTIVITY の共通ルール</h4>
 <p>MY ACTIVITY は、自分の応援の記録を見る、自分専用の場所です。PORT で見つけたミッションや予定を取り込んで、終わったことの記録を残せます。</p>
 <ul class="gd-ul"><li>データは、使っているスマホの中（端末の中の保存場所）にだけ保存されます。外に送られません</li><li>画面は3つ：MY HOME／REVIEW／データ管理。ほかにメモがあります</li><li>予定・やることは、PORT のミッションや予定にある「＋ MY ACTIVITYに追加」を押して取り込みます</li><li>完了は1回押すだけ（チェック）です。取り消しも同じ場所の操作でできます</li><li>PORT から取り込んだ項目に変更があった場合は「更新あり」の印が付きます。項目を開いて確認すると印は消えます</li><li>終わったことの記録は、星の森が育つもとにもなります</li></ul>
-<p>MY ACTIVITY の上の方には、いつも「⌂ MY HOMEへ」「🏠 PORTのHOMEへ戻る」のボタンがあります。</p>
+<p>MY ACTIVITY の上の方には、いつも「🏠 PORTのHOMEへ戻る」のボタンがあります。</p>
 <h5>メモ</h5>
 <p>MY ACTIVITY の上の方には、メモがあります。「連携SNSメモ」（どのSNSでログインしたか等）と「自由メモ」の2つです。投票タブのメモと同じ内容で、片方で書くと、もう片方にも反映されます。入力すると自動で保存されます。</p>
 <h4 class="gd-h">2-15. MY HOME（今日の画面）</h4>
@@ -7253,6 +7252,7 @@ try{injectPortButtons();refreshPortButtons();}catch(e){}
 
 /* ---------------- view open / close ---------------- */
 function openView(){
+  ui.screen="home";
   $$(".panel").forEach(function(p){p.hidden=true;});
   root.hidden=false;
   var y=root.getBoundingClientRect().top+window.pageYOffset-70;
@@ -8104,7 +8104,6 @@ root.addEventListener("click",function(e){
   var act=b.getAttribute("data-act");
   var id=b.getAttribute("data-id");
   if(act==="exit"){exitToPortHome();return;}
-  if(act==="go-myhome"){ui.screen="home";render();return;}
   if(act==="nav"){ui.screen=b.getAttribute("data-screen");render();window.scrollTo({top:root.getBoundingClientRect().top+window.pageYOffset-70,behavior:"auto"});return;}
   if(act==="open-add"){openAddSheet();return;}
   if(act==="sheet-cancel"){closeSheet();return;}
@@ -9884,8 +9883,7 @@ function init(){
  if(cb){cb.addEventListener("click",function(){if(window.closeTopMenu)window.closeTopMenu();var f=document.getElementById("cgFab");if(f)f.click();});}
  var mab=document.getElementById("tabMyActivityBtn");
  if(mab){mab.addEventListener("click",function(){if(window.closeTopMenu)window.closeTopMenu();var mb=document.getElementById("maOpenBtn");if(mb)mb.click();});}
- var maBtn=document.getElementById("maOpenBtn");
- if(maBtn){maBtn.addEventListener("click",function(){setTimeout(function(){var rv=document.querySelector('#panel-myactivity .ma-navbtn[data-screen="review"]');if(rv)rv.click();},90);});}
+ /* v105: MY ACTIVITY opens on MY HOME (REVIEW auto-select bridge removed) */
 }
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}
 })();
