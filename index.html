@@ -3801,6 +3801,31 @@ box.querySelectorAll("input[data-gcheck]").forEach(function(inp){
     <p class="v97-empty" id="v97PointEmpty">まだ記録がありません</p>
     <button type="button" class="v97-add" id="v97PointAdd">＋ ポイントを記録する</button>
   </div>
+  <div class="v101-budget">
+    <h3 class="v101-budget-title">予算ガード</h3>
+    <p class="v101-budget-note">使った金額は記録しません。超えたかどうかも、このアプリは判定しません。自分で決めた上限と宣言を、ここに置いておくだけです。記録はこの端末の中だけに保存されます。</p>
+    <div class="v101-field">
+      <label for="v101LimitInput">今月の上限（円）</label>
+      <div class="v101-limit-row">
+        <input type="number" id="v101LimitInput" min="0" inputmode="numeric" placeholder="例：10000">
+        <span class="v101-yen">円</span>
+      </div>
+      <p class="v101-status" id="v101LimitStatus">まだ決めていません</p>
+    </div>
+    <div class="v101-field">
+      <p class="v101-label">「今月はもう課金しない」宣言</p>
+      <button type="button" class="v101-stop-btn" id="v101StopBtn" aria-pressed="false">宣言する</button>
+      <p class="v101-status" id="v101StopStatus"></p>
+      <p class="v101-small">宣言はいつでも取り消せます。</p>
+    </div>
+    <div class="v101-guide">
+      <p class="v101-guide-text">課金しなくてもできる応援もあります。</p>
+      <div class="v101-guide-btns">
+        <button type="button" class="v101-guide-btn" data-goto="panel-vote">投票タブをひらく ›</button>
+        <button type="button" class="v101-guide-btn" data-goto="panel-stream">スミンタブをひらく ›</button>
+      </div>
+    </div>
+  </div>
   <div class="ma-body" id="maBody"></div>
   <div class="ma-sheet-wrap" id="maSheetWrap" hidden><div class="ma-sheet" id="maSheet" role="dialog" aria-modal="true"></div></div>
   <div class="ma-confirm-wrap" id="maConfirmWrap" hidden><div class="ma-confirm" id="maConfirm" role="alertdialog" aria-modal="true"></div></div>
@@ -11410,6 +11435,93 @@ if(addBtn)addBtn.addEventListener("click",function(){v97Rows.push({app:V97_PRESE
 var noteBtn=document.querySelector("#v97PointNote button");
 if(noteBtn)noteBtn.addEventListener("click",function(){var mb=document.getElementById("maOpenBtn");if(mb)mb.click();});
 v97Render();
+}catch(e){}
+})();
+</script>
+<style>
+.v101-budget{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0;box-shadow:var(--shadow)}
+.v101-budget-title{margin:0 0 4px;font-size:16px;color:var(--ink)}
+.v101-budget-note{margin:0 0 10px;font-size:13px;line-height:1.6;color:var(--ink-soft)}
+.v101-field{margin:14px 0}
+.v101-field label,.v101-label{display:block;margin:0 0 4px;font-size:12px;color:var(--ink-soft)}
+.v101-limit-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.v101-limit-row input{flex:1 1 140px;min-width:0;box-sizing:border-box;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:14px}
+.v101-yen{font-size:14px;color:var(--ink)}
+.v101-status{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--ink)}
+.v101-small{margin:4px 0 0;font-size:12px;line-height:1.6;color:var(--ink-soft)}
+.v101-stop-btn{padding:8px 16px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-size:14px;cursor:pointer}
+.v101-stop-btn[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.v101-guide{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.v101-guide-text{margin:0 0 8px;font-size:13px;line-height:1.6;color:var(--ink)}
+.v101-guide-btns{display:flex;flex-wrap:wrap;gap:8px}
+.v101-guide-btn{padding:8px 14px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-size:13px;cursor:pointer}
+</style>
+<script>
+(function(){
+try{
+var V101_KEY="moa-budget-v1";
+function v101Pad(n){return (n<10?"0":"")+n;}
+function v101MonthKey(d){return d.getFullYear()+"-"+v101Pad(d.getMonth()+1);}
+function v101TodayKey(d){return d.getFullYear()+"-"+v101Pad(d.getMonth()+1)+"-"+v101Pad(d.getDate());}
+var v101Data={limit:"",limitMonth:"",stop:false,stopMonth:"",stopDate:""};
+try{
+  var raw=localStorage.getItem(V101_KEY);
+  if(raw){var p=JSON.parse(raw);if(p){
+    if(typeof p.limit==="string")v101Data.limit=p.limit;
+    if(typeof p.limitMonth==="string")v101Data.limitMonth=p.limitMonth;
+    if(p.stop===true)v101Data.stop=true;
+    if(typeof p.stopMonth==="string")v101Data.stopMonth=p.stopMonth;
+    if(typeof p.stopDate==="string")v101Data.stopDate=p.stopDate;
+  }}
+}catch(e){}
+function v101Save(){try{localStorage.setItem(V101_KEY,JSON.stringify(v101Data));}catch(e){}}
+var v101Now=new Date();
+var v101CurMonth=v101MonthKey(v101Now);
+var limitInput=document.getElementById("v101LimitInput");
+var limitStatus=document.getElementById("v101LimitStatus");
+var stopBtn=document.getElementById("v101StopBtn");
+var stopStatus=document.getElementById("v101StopStatus");
+function v101LimitOn(){return v101Data.limitMonth===v101CurMonth&&v101Data.limit!=="";}
+function v101StopOn(){return v101Data.stopMonth===v101CurMonth&&v101Data.stop===true;}
+function v101LimitText(){
+  var n=Number(v101Data.limit);
+  var disp=isNaN(n)?v101Data.limit:n.toLocaleString("ja-JP");
+  return "今月（"+(v101Now.getMonth()+1)+"月）の上限は "+disp+"円";
+}
+function v101Render(){
+  if(limitInput)limitInput.value=v101LimitOn()?v101Data.limit:"";
+  if(limitStatus)limitStatus.textContent=v101LimitOn()?v101LimitText():"まだ決めていません";
+  if(stopBtn){
+    if(v101StopOn()){stopBtn.textContent="宣言を取り消す";stopBtn.setAttribute("aria-pressed","true");}
+    else{stopBtn.textContent="宣言する";stopBtn.setAttribute("aria-pressed","false");}
+  }
+  if(stopStatus){
+    if(v101StopOn()){
+      var sd=v101Data.stopDate.split("-");
+      if(sd.length===3){stopStatus.textContent=Number(sd[1])+"月"+Number(sd[2])+"日から『今月はもう課金しない』と宣言しています";}
+      else{stopStatus.textContent="『今月はもう課金しない』と宣言しています";}
+    }else{stopStatus.textContent="";}
+  }
+}
+if(limitInput){
+  var v101OnLimit=function(){
+    var v=limitInput.value.replace(/^\s+|\s+$/g,"");
+    if(v===""){v101Data.limit="";v101Data.limitMonth="";}
+    else{v101Data.limit=v;v101Data.limitMonth=v101CurMonth;}
+    v101Save();
+    if(limitStatus)limitStatus.textContent=v101LimitOn()?v101LimitText():"まだ決めていません";
+  };
+  limitInput.addEventListener("input",v101OnLimit);
+  limitInput.addEventListener("change",v101OnLimit);
+}
+if(stopBtn){
+  stopBtn.addEventListener("click",function(){
+    if(v101StopOn()){v101Data.stop=false;v101Data.stopMonth="";v101Data.stopDate="";}
+    else{v101Data.stop=true;v101Data.stopMonth=v101CurMonth;v101Data.stopDate=v101TodayKey(new Date());}
+    v101Save();v101Render();
+  });
+}
+v101Render();
 }catch(e){}
 })();
 </script>
