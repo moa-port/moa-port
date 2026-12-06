@@ -10649,7 +10649,7 @@ body.v62-anniv-open #cgFab,body.v62-anniv-open #cgFabClose,body.v62-anniv-open #
 (function(){
 "use strict";
 /* ===== 設定：ラジオ集中の対象日と時間帯（JST）。日付を変えれば再投入できる ===== */
-var RADIO_CFG={dates:["2026-12-05","2026-12-06"],startMin:20*60,endMin:22*60};
+var RADIO_CFG={dates:["2026-12-05"],startMin:20*60,endMin:22*60};
 var HIDE_KEY="moa-jump-hide-v1";
 function jst(){return new Date(Date.now()+9*60*60*1000);}
 function dayKey(){var d=jst();return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");}
