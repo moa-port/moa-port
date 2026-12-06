@@ -9808,18 +9808,34 @@ function renderNow(){
   if(g)g.addEventListener("click",function(){var tb=document.getElementById("tab-panel-vote");if(tb)tb.click();});
   return;
  }
- /* v86: お祝い帯（窓が開いていない時だけ）／v108: TXT大賞（2026-12-06〜12-08 JST暦日）を優先表示 */
+ /* v86: お祝い帯（窓が開いていない時だけ）／v108: TXT大賞／v109: 複数ある時は最新を出し、残りは▽タブで開く */
  var dk86=p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.date).padStart(2,"0");
- if(dk86>="2026-12-06"&&dk86<="2026-12-08"){
-  zone.innerHTML='<button type="button" class="v86a-band v108a-band" id="v108AwardBand">🏆 TXTがAAA 2026で大賞「今年の歌手」を受賞！（ベストボーカルパフォーマンスとあわせて2冠）<span class="v86a-band-open">お祝いを見る ›</span></button>';
-  var ab2=document.getElementById("v108AwardBand");
-  if(ab2)ab2.addEventListener("click",function(){if(typeof window.MOA_openAward2==="function")window.MOA_openAward2();});
-  return;
- }
- if(dk86>="2026-12-05"&&dk86<="2026-12-07"){
-  zone.innerHTML='<button type="button" class="v86a-band" id="v86AwardBand">🏆 YEONJUNがAAA 2026で2冠受賞！（Grand Presence of KPop／AAAベストミュージシャン）<span class="v86a-band-open">公式ステージ映像を見る ›</span></button>';
-  var ab=document.getElementById("v86AwardBand");
-  if(ab)ab.addEventListener("click",function(){if(typeof window.MOA_openAward==="function")window.MOA_openAward();});
+ var celBands=[];
+ if(dk86>="2026-12-06"&&dk86<="2026-12-08")celBands.push("txt");
+ if(dk86>="2026-12-05"&&dk86<="2026-12-07")celBands.push("yj");
+ if(celBands.length){
+  var bandHtml={
+   txt:'<button type="button" class="v86a-band v108a-band" id="v108AwardBand">🏆 TXTがAAA 2026で大賞「今年の歌手」を受賞！（ベストボーカルパフォーマンスとあわせて2冠）<span class="v86a-band-open">お祝いを見る ›</span></button>',
+   yj:'<button type="button" class="v86a-band" id="v86AwardBand">🏆 YEONJUNがAAA 2026で2冠受賞！（Grand Presence of KPop／AAAベストミュージシャン）<span class="v86a-band-open">公式ステージ映像を見る ›</span></button>'
+  };
+  var ch=bandHtml[celBands[0]];
+  if(celBands.length>1){
+   ch+='<button type="button" class="v109a-more" id="v109AwardMore" aria-expanded="false">▽ ほかのお祝い（'+(celBands.length-1)+'件）</button><div id="v109AwardRest" hidden>'+celBands.slice(1).map(function(k){return bandHtml[k];}).join("")+'</div>';
+  }
+  zone.innerHTML=ch;
+  var abT=document.getElementById("v108AwardBand");
+  if(abT)abT.addEventListener("click",function(){if(typeof window.MOA_openAward2==="function")window.MOA_openAward2();});
+  var abY=document.getElementById("v86AwardBand");
+  if(abY)abY.addEventListener("click",function(){if(typeof window.MOA_openAward==="function")window.MOA_openAward();});
+  var abM=document.getElementById("v109AwardMore");
+  if(abM)abM.addEventListener("click",function(){
+   var rest=document.getElementById("v109AwardRest");
+   if(!rest)return;
+   var open=rest.hidden;
+   rest.hidden=!open;
+   abM.setAttribute("aria-expanded",open?"true":"false");
+   abM.textContent=(open?"△":"▽")+" ほかのお祝い（"+(celBands.length-1)+"件）";
+  });
   return;
  }
  zone.innerHTML="";
@@ -10699,6 +10715,7 @@ body.v62-anniv-open #cgFab,body.v62-anniv-open #cgFabClose,body.v62-anniv-open #
 .v86a-band-open{display:block;font-size:13px;font-weight:700;color:#D92B3A;margin-top:4px}
 .v108a-band{border-color:#16B5A3}
 .v108a-band .v86a-band-open{color:#0C7C78}
+.v109a-more{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;margin:0 0 14px;cursor:pointer}
 </style>
 <div class="v60a" id="v86Award" hidden role="dialog" aria-modal="true" aria-labelledby="v86AwardTitle">
   <div class="v60a-card" id="v86AwardCard">
