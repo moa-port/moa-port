@@ -8912,7 +8912,9 @@ render();
 <script>
 (function(){
   "use strict";
-  if(!window.fetch || location.protocol==="file:"){return;}
+  if(!window.fetch || location.protocol==="file:"){window.__moaUpdSettled=1;return;}
+  window.__moaUpdPending=1;
+  function settle(){window.__moaUpdSettled=1;}
   var GUARD="moa-upd-tried";
   function pick(h){
     var e=h.get("ETag"); if(e){return {k:"e", v:e};}
@@ -8942,13 +8944,13 @@ render();
       if(isUpd){ try{history.replaceState(null,"",location.pathname);}catch(e){} }
       Promise.all([head("force-cache"), head("no-store")]).then(function(tags){
         var cached=tags[0], server=tags[1];
-        if(!server){return;}
+        if(!server){settle();return;}
         if(isUpd){
           if(server.k==="l"){
             var up=Date.parse(document.lastModified), us=Date.parse(server.v);
             if(isFinite(up) && isFinite(us) && ((us-up)>2000)){ hint(); }
           }
-          return;
+          settle(); return;
         }
         var stale=false, judged=false;
         if(cached && cached.k===server.k){ stale=(cached.v!==server.v); judged=true; }
@@ -8956,12 +8958,18 @@ render();
           var pt=Date.parse(document.lastModified), st=Date.parse(server.v);
           if(isFinite(pt) && isFinite(st)){ stale=((st-pt)>2000); judged=true; }
         }
-        if(!judged || !stale){return;}
-        var tried=""; try{tried=sessionStorage.getItem(GUARD)||"";}catch(e){}
-        if(isUpd || tried===server.v){ hint(); return; }
-        if(busy()){return;}
-        try{sessionStorage.setItem(GUARD, server.v);}catch(e){}
-        location.replace(location.pathname+"?upd=1");
+        if(!judged || !stale){settle();return;}
+        /* v155: 公開直後は配信側の版が揃うまで少し待って再確認する（行き違いの開き直し防止） */
+        setTimeout(function(){
+          head("no-store").then(function(server2){
+            if(!server2 || server2.k!==server.k || server2.v!==server.v){ settle(); return; }
+            var tried=""; try{tried=sessionStorage.getItem(GUARD)||"";}catch(e){}
+            if(tried===server.v){ hint(); settle(); return; }
+            if(busy()){settle();return;}
+            try{sessionStorage.setItem(GUARD, server.v);}catch(e){}
+            location.replace(location.pathname+"?upd=1");
+          });
+        },2200);
       });
     }, 1800);
   });
@@ -11420,7 +11428,7 @@ for(var i=0;i<EVENTS.length;i++){if(EVENTS[i].md===md){ev=EVENTS[i];break;}}
 var queue=[];
 var qi=0;
 var current=null;
-function showOverlay(ov){ov.hidden=false;document.body.classList.add("v62-anniv-open");requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add("v60a-show");});});}
+function showOverlay(ov){var spx=document.getElementById("v114Splash");if(spx&&spx.parentNode)spx.parentNode.removeChild(spx);ov.hidden=false;document.body.classList.add("v62-anniv-open");requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add("v60a-show");});});}
 function hideOverlay(ov,cb){ov.classList.remove("v60a-show");setTimeout(function(){ov.hidden=true;if(cb)cb();},reduced?0:360);}
 function advance(action){
   if(!current)return;
@@ -11590,7 +11598,16 @@ var radioOverlay=document.getElementById("v63Radio");
 document.addEventListener("keydown",function(e){if((e.key==="Escape"||e.keyCode===27)&&current)advance("close");});
 queue.sort(function(a,b){return a.pri-b.pri;});
 if(queue.length){
-  setTimeout(function(){if(resting())return;step();},600);
+  /* v155: 自動更新の判定が終わるまでお祝いを出さない（開き直しで二重に出るのを防ぐ） */
+  var waited=0;
+  var iv=setInterval(function(){
+    waited+=200;
+    if(window.__moaUpdSettled||waited>=6000||!window.__moaUpdPending){
+      clearInterval(iv);
+      if(resting())return;
+      step();
+    }
+  },200);
 }
 })();
 
