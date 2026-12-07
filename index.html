@@ -11738,17 +11738,6 @@ html[data-theme="station-blue"] .v76-navbtn-mission{background:#45BDF2;border-co
   band.hidden=false;
 })();
 </script>
-<script>
-/* ===== v77: 今日のミッション パネルへの入口（HOMEのボタン） ===== */
-(function(){
-  function openMission(){
-    if(typeof showPanel==="function"){showPanel("panel-mission");}
-    if(typeof scrollToMainTop==="function"){scrollToMainTop();}
-  }
-  var b=document.getElementById("homeMissionBtn");
-  if(b){b.addEventListener("click",openMission);}
-})();
-</script>
 <style>
 /* ===== v78: カレンダー表示 ===== */
 .v78-cal{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin:0 0 14px}
@@ -12418,6 +12407,12 @@ html[data-theme="perfect-storm"] #panel-radio .rd-rhead .rd-lede{color:rgba(242,
 html[data-theme="perfect-storm"] #panel-radio .rd-rhead .rd-lede strong{color:#F2F7F5}
 html[data-theme="perfect-storm"] #panel-radio .rd-rhead .rd-fine{color:rgba(242,247,245,.85)}
 html[data-theme="perfect-storm"] #panel-radio .rd-rhead .rd-fine .reassure{color:#8CD9D3}
+</style>
+<style>
+/* ===== v158: xlarge時のみコンシェルジュFABを縮小し、HOME先頭での「今日は休む」「困ったときは？」との重なりを解消 ===== */
+html[data-fs="xlarge"] #cgFab{width:48px;height:48px;bottom:75px}
+html[data-fs="xlarge"] #cgFabClose{bottom:93px}
+html[data-fs="xlarge"] #cgFabLabel{bottom:107px}
 </style>
 </body>
 </html>
