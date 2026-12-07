@@ -12249,12 +12249,12 @@ v101Render();
     var ds=dotsWrap.children;
     for(var j=0;j<ds.length;j++){ds[j].className="v113-dot"+(j===idx?" on":"");}
   }
-  var interacted=false;
+  var interacted=true;
   function restart(){
     if(!interacted)return;
     if(timer)clearInterval(timer);
     if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-    timer=setInterval(function(){go(idx+1);},8000);
+    timer=setInterval(function(){go(idx+1);},5000);
   }
   var car=document.getElementById("v113Carousel");
   car.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;moved=false;if(timer)clearInterval(timer);},{passive:true});
