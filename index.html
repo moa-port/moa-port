@@ -7987,7 +7987,11 @@ function saveSheet(){
 function doExport(){
   if(!store){return;}
   var counts={};ARRAYS.forEach(function(k){counts[k]=store[k].length;});
-  var out={app:"moa-activity",formatVersion:1,exportedAt:nowIso(),counts:counts,data:store};
+  var extras={};
+  try{
+    ["moa-points-v1","moa-budget-v1","moa-cbguide-v1","moa-sumin-calc-v1","moa-concierge-v1"].forEach(function(k){extras[k]=localStorage.getItem(k);});
+  }catch(e){}
+  var out={app:"moa-activity",formatVersion:1,exportedAt:nowIso(),counts:counts,data:store,extras:extras};
   var blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
   var d=new Date();
   var name="moa-activity-backup-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+".json";
@@ -8031,14 +8035,37 @@ function handleImportFile(file){
     if(!complement(data)){showBanner("必須の項目が欠けているため、復元を中止しました。現在のデータはそのままです。","");return;}
     var mx=0;data.completionLog.forEach(function(l){if(l&&typeof l.seq==="number"&&l.seq>mx){mx=l.seq;}});
     data.logSeq=mx;
+    var exNames={"moa-points-v1":"投票ポイントのメモ","moa-budget-v1":"予算ガード","moa-cbguide-v1":"カムバの歩き方のチェック","moa-sumin-calc-v1":"スミン計算ツールの曲","moa-concierge-v1":"コンシェルジュの設定"};
+    var exList=[];
+    if(parsed.extras&&typeof parsed.extras==="object"){for(var ek in exNames){if(typeof parsed.extras[ek]==="string"&&parsed.extras[ek])exList.push(exNames[ek]);}}
+    if(exList.length){/* extras note appended below */}
     var text="書き出し日時："+(parsed.exportedAt?fmtDT(parsed.exportedAt):"不明")+" ／ タスク "+data.tasks.length+" 件 ・ プロジェクト "+data.projects.length+" 件 ・ 履歴 "+data.completionLog.length+" 件。このファイルの内容で、現在のデータを置き換えます。現在のデータが必要な場合は、先に書き出しておいてください。";
+    if(exList.length){text+=" このファイルには「"+exList.join("」「")+"」も含まれていて、あわせて置き換わります。";}
     showConfirm("復元しますか？",text,"置き換えて復元する",function(){
       var cand=clone(data);
       try{localStorage.setItem(MA_KEY,JSON.stringify(cand));}
       catch(e){showBanner("保存できなかったため、復元は行われませんでした。現在のデータはそのままです。","");return;}
       store=cand;loadNotice="";validateStore(store);
-      showBanner("復元しました。","info");
-      render();refreshPortButtons();
+      var exApplied=false;
+      if(parsed.extras&&typeof parsed.extras==="object"){
+        ["moa-points-v1","moa-budget-v1","moa-cbguide-v1","moa-sumin-calc-v1","moa-concierge-v1"].forEach(function(k){
+          if(Object.prototype.hasOwnProperty.call(parsed.extras,k)){
+            exApplied=true;
+            try{
+              if(typeof parsed.extras[k]==="string"){localStorage.setItem(k,parsed.extras[k]);}
+              else{localStorage.removeItem(k);}
+            }catch(e){}
+          }
+        });
+      }
+      if(exApplied){
+        showBanner("復元しました。ほかの記録も反映するため、ページを開き直します。","info");
+        render();refreshPortButtons();
+        setTimeout(function(){location.reload();},1600);
+      }else{
+        showBanner("復元しました。","info");
+        render();refreshPortButtons();
+      }
     });
   };
   reader.onerror=function(){showBanner("ファイルが読み込めなかったため、復元を中止しました。","");};
