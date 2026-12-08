@@ -1205,9 +1205,15 @@ html[data-theme="station-blue"] .gd-menu-btn{color:#0C7C78;background:#fff;borde
 .ma-cal-day.sel{background:var(--accent-soft);border-color:var(--accent)}
 .ma-cal-day .fp{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .ma-cal-day:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-.ma-sheet-wrap,.ma-confirm-wrap{position:fixed;inset:0;background:rgba(11,23,40,.55);z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.ma-sheet-wrap{position:fixed;inset:0;background:rgba(11,23,40,.55);z-index:9600;display:flex;align-items:flex-end;justify-content:center;padding:0;--accent:#16B5A3;--accent-soft:#E3F6F3;--line:#CBEAE5}
+.ma-confirm-wrap{position:fixed;inset:0;background:rgba(11,23,40,.55);z-index:9700;display:flex;align-items:flex-end;justify-content:center;padding:0;--accent:#16B5A3;--accent-soft:#E3F6F3;--line:#CBEAE5}
 .ma-sheet-wrap[hidden],.ma-confirm-wrap[hidden]{display:none}
-.ma-sheet,.ma-confirm{background:var(--surface);color:var(--ink);width:100%;max-width:640px;max-height:88vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:20px 20px 26px;box-shadow:0 -6px 30px rgba(0,0,0,.3)}
+.ma-sheet,.ma-confirm{background:var(--surface);color:var(--ink);width:100%;max-width:640px;max-height:88%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:16px 16px 0 0;padding:20px 20px calc(26px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 30px rgba(0,0,0,.3)}
+/* ===== v174: MAシートは .wrap(zoom) の外へ移動。文字サイズ連動はラップ自身のzoomで維持 ===== */
+html[data-fs="xsmall"] .ma-sheet-wrap,html[data-fs="xsmall"] .ma-confirm-wrap{zoom:.74}
+html[data-fs="small"] .ma-sheet-wrap,html[data-fs="small"] .ma-confirm-wrap{zoom:.87}
+html[data-fs="large"] .ma-sheet-wrap,html[data-fs="large"] .ma-confirm-wrap{zoom:1.18}
+html[data-fs="xlarge"] .ma-sheet-wrap,html[data-fs="xlarge"] .ma-confirm-wrap{zoom:1.35}
 .ma-sheet h3,.ma-confirm h3{font-family:"M PLUS Rounded 1c","Noto Sans KR",sans-serif;font-weight:800;font-size:19px;margin:0 0 12px;line-height:1.5}
 .ma-f{margin:0 0 13px}
 .ma-f label{display:block;font-family:"M PLUS Rounded 1c","Noto Sans KR",sans-serif;font-weight:800;font-size:14px;margin:0 0 4px;color:var(--accent-ink)}
@@ -4396,8 +4402,6 @@ html[data-theme="perfect-storm"] #panel-myactivity .v35-ma-memo,html[data-theme=
       </div>
     </div>
   </div>
-  <div class="ma-sheet-wrap" id="maSheetWrap" hidden><div class="ma-sheet" id="maSheet" role="dialog" aria-modal="true"></div></div>
-  <div class="ma-confirm-wrap" id="maConfirmWrap" hidden><div class="ma-confirm" id="maConfirm" role="alertdialog" aria-modal="true"></div></div>
   <button type="button" class="home-back-btn" data-home-btn>🏠 HOMEへ戻る</button>
 </section>
 <!-- アプリの地図 ビュー (v31：使い方ガイドから分離した独立パネル。中身は部屋名ボタン＋説明1行だけ) -->
@@ -5922,6 +5926,9 @@ html[data-theme="perfect-storm"] #panel-myactivity .v35-ma-memo,html[data-theme=
 </footer>
 
 </div>
+
+<div class="ma-sheet-wrap" id="maSheetWrap" hidden><div class="ma-sheet" id="maSheet" role="dialog" aria-modal="true"></div></div>
+<div class="ma-confirm-wrap" id="maConfirmWrap" hidden><div class="ma-confirm" id="maConfirm" role="alertdialog" aria-modal="true"></div></div>
 
 <div class="v33-bye" id="v33Bye" hidden>
   <div class="v33-bye-in">
@@ -8517,6 +8524,7 @@ function openTaskSheet(task,preset){
     if(task.routineId){extra+='<button type="button" class="ma-cancel" data-act="sheet-skip-day" data-id="'+esc(task.id)+'">この日はやらない</button>';}
     if(task.archivedAt){extra+='<button type="button" class="ma-cancel" data-act="sheet-restore-task" data-id="'+esc(task.id)+'">復帰する</button>';}
     else{extra+='<button type="button" class="ma-cancel" data-act="sheet-archive-task" data-id="'+esc(task.id)+'">アーカイブ</button>';}
+    extra+='<button type="button" class="ma-cancel" data-act="sheet-del-task" data-id="'+esc(task.id)+'">このタスクを削除</button>'; /* ===== v175: タスクシートに削除ボタンを直接追加（既存の物理削除へ） ===== */
   }
   h+=sheetBtns(extra);
   openSheet(h);
@@ -8820,7 +8828,7 @@ function handleImportFile(file){
 }
 
 /* ---------------- physical delete (spec 2-4 / 5-5) ---------------- */
-function doPhysicalDelete(kind,id){
+function doPhysicalDelete(kind,id,onDone){
   var target=null;
   if(kind==="task"){target=findTask(store,id);}
   else if(kind==="project"){target=findProject(store,id);}
@@ -8866,15 +8874,15 @@ function doPhysicalDelete(kind,id){
       else if(kind==="routine"){st.routines=st.routines.filter(function(x){return x.id!==id;});}
       else if(kind==="template"){st.checklistTemplates=st.checklistTemplates.filter(function(x){return x.id!==id;});}
     });
-    if(!ok){askPhysDel();}
+    if(!ok){askPhysDel();}else if(onDone){onDone();}
   });
   })();
 }
 
 /* ---------------- actions ---------------- */
-root.addEventListener("click",function(e){
+document.addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest("[data-act]"):null;
-  if(!b||!root.contains(b)){return;}
+  if(!b||!(root.contains(b)||sheetWrap.contains(b)||confirmWrap.contains(b))){return;}
   var act=b.getAttribute("data-act");
   var id=b.getAttribute("data-id");
   if(act==="exit"){exitToPortHome();return;}
@@ -9046,6 +9054,9 @@ root.addEventListener("click",function(e){
           if(ok){closeSheet();}else{askDelSchedule();}
         });
       })();
+      break;
+    case "sheet-del-task":
+      doPhysicalDelete("task",id,function(){closeSheet();});
       break;
     case "sheet-del-goal":
       (function askDelGoal(){
