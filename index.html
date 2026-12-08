@@ -1740,6 +1740,7 @@ html[data-theme="perfect-storm"] #topbar .home-btn,html[data-theme="perfect-stor
       <button type="button" class="cg-grid-btn tier1" id="tabMyActivityBtn" aria-label="MY ACTIVITYを開く"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg></span><span class="tt">MY<br>ACTIVITY</span></button>
       <span class="tabnav-sep"><span class="v130-sep-en">EXPLORE THE PORT</span><em>必要なときに</em></span><button type="button" class="cg-grid-btn tier2" id="tabConciergeBtn" aria-label="コンシェルジュを開く"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="tt">コンシェルジュ</span></button>
       <button type="button" class="tab-btn tier2" role="tab" id="tab-panel-videos" data-panel="panel-videos" aria-selected="false" aria-controls="panel-videos" tabindex="-1"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5l5 2.5-5 2.5z"/></svg></span><span class="tt">動画<br>まとめ</span></button>
+      <button type="button" class="tab-btn tier2" role="tab" id="tab-panel-theater" data-panel="panel-theater" aria-selected="false" aria-controls="panel-theater" tabindex="-1"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h7M7 14h10"/></svg></span><span class="tt">字幕<br>シアター</span></button>
       <button type="button" class="tab-btn tier2" role="tab" id="tab-hoshinomori-door" data-panel="panel-station-home" aria-selected="false" tabindex="-1"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l4.5 6h-2.6L17 13.5H7L10.1 9H7.5z"/><path d="M12 13.5V21M9 21h6"/></svg></span><span class="tt">星の森</span></button>
       <button type="button" class="tab-btn tier2" role="tab" id="tab-glows-door" data-panel="panel-station-home" aria-selected="false" tabindex="-1" aria-label="TOMORROW GLOWS（世界の光）を開く"><span class="tt">🌟♬</span></button>
       <button type="button" class="tab-btn tier2" role="tab" id="tab-panel-official" data-panel="panel-official" aria-selected="false" aria-controls="panel-official" tabindex="-1"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4.2 4.2 0 005.9 0l2.8-2.8a4.24 4.24 0 10-6-6L11.2 6.7"/><path d="M14 10a4.2 4.2 0 00-5.9 0l-2.8 2.8a4.24 4.24 0 106 6l1.5-1.5"/></svg></span><span class="tt">各種<br>リンク</span></button>
@@ -2241,6 +2242,11 @@ html[data-theme="perfect-storm"] .v137-hero{filter:saturate(.9) brightness(.94)}
   </div>
   <p class="sec-lede">このアプリ自体の更新・お知らせです。</p>
   <button type="button" class="back-btn announce-back">‹ タブ表示に戻る</button>
+  <article class="news-item" data-announce-id="20261208-subtitle-theater">
+    <div class="news-meta"><span class="news-date">2026年12月8日</span></div>
+    <p class="news-sum">新機能『字幕シアター』ができました。メニューに『字幕シアター』を追加しました。第1弾は [TXT-LOG] YEONJUN IN U.S.（ヨンジュンのアメリカVlog）で、公式字幕をもとにAIが音声と照合して作った韓国語・日本語の字幕で、動画と一緒に観られます。音声照合で直した行には目印が付いています。自分のAIで字幕を作るキットも、字幕シアターの中に用意しました。</p>
+    <button type="button" class="jump-btn" data-goto="panel-theater">字幕シアターを開く ›</button>
+  </article>
   <article class="news-item" data-announce-id="20261206-paying-layer">
     <div class="news-meta"><span class="news-date">2026年12月6日</span></div>
     <p class="news-sum">投票タブに『料金の目安』の表示を追加しました。MY ACTIVITYに『投票ポイントのメモ』と『予算ガード』を追加しました。スミンタブに『再生の行き先マップ』を追加しました。予定・締切タブに『申込・販売の情報』を追加しました。</p>
@@ -4420,6 +4426,7 @@ html[data-theme="perfect-storm"] #panel-myactivity .v35-ma-memo,html[data-theme=
     <div class="map-row"><button type="button" class="map-name" data-mapgo="ma">MY ACTIVITY</button><p class="map-line">自分の応援の記録を、この端末の中だけで見られる場所です。</p></div>
     <div class="map-row"><button type="button" class="map-name" data-mapgo="cg">コンシェルジュ</button><p class="map-line">分からないことを聞ける案内役です。困ったときは、ここから聞いてみてください。</p></div>
     <div class="map-row"><button type="button" class="map-name" data-goto="panel-videos">動画まとめ</button><p class="map-line">公式MVと、音楽番組などの公式チャンネルに上がったステージ動画をまとめています。</p></div>
+    <div class="map-row"><button type="button" class="map-name" data-goto="panel-theater">字幕<br>シアター</button><p class="map-line">公式字幕と実際の音声を照合した字幕で動画を観られる場所です。韓国語と日本語を切り替えて観られます。</p></div>
     <div class="map-row"><button type="button" class="map-name" data-mapgo="hs">星の森</button><p class="map-line">応援の記録で育つ、小さな森です。休んでも枯れません。</p></div>
     <div class="map-row"><button type="button" class="map-name" data-mapgo="glows">🌟♬</button><p class="map-line">世界のMOAの光が見える場所です。世界のどこかに、今日もTXTの音楽を大切に聴いている人がいます。</p></div>
     <div class="map-row"><button type="button" class="map-name" data-goto="panel-official">各種リンク</button><p class="map-line">公式サイト、メンバーのリンク、投票・スミンのアプリなど、必要なリンクの一覧です。</p></div>
@@ -5724,6 +5731,119 @@ html[data-theme="perfect-storm"] #panel-myactivity .v35-ma-memo,html[data-theme=
     ここにある動画は、すべてTXT公式・番組公式チャンネルのものです。ファンの転載動画は載せていません。
   </div>
 
+  <button type="button" class="home-back-btn" data-home-btn>🏠 HOMEへ戻る</button>
+</section>
+
+<style>
+/* ===== v172: 字幕シアター ===== */
+#panel-theater .th-shelf{margin:14px 0}
+#panel-theater .th-card{display:flex;gap:12px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;box-shadow:var(--shadow);color:var(--ink);font:inherit}
+#panel-theater .th-card:active{transform:scale(.99)}
+#panel-theater .th-card-thumb{position:relative;flex:none;width:128px;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;align-self:flex-start}
+#panel-theater .th-card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+#panel-theater .th-card-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;text-shadow:0 1px 6px rgba(0,0,0,.65);pointer-events:none}
+#panel-theater .th-card-body{display:flex;flex-direction:column;gap:5px;min-width:0}
+#panel-theater .th-card-title{font-weight:800;font-size:15px;line-height:1.4}
+#panel-theater .th-card-meta{font-size:12px;color:var(--ink-soft)}
+#panel-theater .th-card-status{display:flex;flex-wrap:wrap;gap:5px}
+#panel-theater .th-chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#2e7d5b;color:#fff}
+#panel-theater .th-chip-sub{background:var(--accent-soft);color:var(--accent-ink)}
+#panel-theater .th-card-go{font-size:13px;font-weight:800;color:var(--accent-ink)}
+#panel-theater .th-kit{margin:16px 0;padding:16px;border:1.5px dashed var(--line);border-radius:18px;background:var(--surface-2)}
+#panel-theater .th-kit h3{margin:0 0 6px;font-size:15px;color:var(--ink)}
+#panel-theater .th-kit p{margin:0 0 10px;font-size:13px;line-height:1.7;color:var(--ink-soft)}
+#panel-theater .th-kit-link{display:inline-block;margin:0 8px 6px 0;padding:10px 14px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);color:var(--accent-ink);font-weight:700;font-size:13px;text-decoration:none}
+#theaterScreen .th-kicker{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent-ink);margin:0 0 2px}
+#theaterScreen .th-title{font-size:20px;margin:0;line-height:1.35;color:var(--ink)}
+#theaterScreen .th-sub{font-size:12px;color:var(--ink-soft);margin:4px 0 10px;line-height:1.6}
+#theaterScreen .th-playerwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+#theaterScreen .th-playerwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#theaterScreen .th-controls{display:flex;gap:8px;align-items:center;padding:10px 2px;flex-wrap:wrap}
+#theaterScreen .th-seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#theaterScreen .th-seg button{appearance:none;border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:13px;padding:8px 14px;cursor:pointer}
+#theaterScreen .th-seg button.on{background:var(--btn-grad);color:#fff;font-weight:700}
+#theaterScreen .th-ytlink{margin-left:auto;font-size:12.5px;color:var(--accent-ink);font-weight:700;text-decoration:none}
+#theaterScreen .th-legend{padding:8px 10px;font-size:11px;color:var(--ink-soft);line-height:1.7;background:var(--surface-2);border-radius:10px}
+#theaterScreen .th-vmark{display:inline-block;padding:0 5px;border-radius:6px;background:#2e7d5b;color:#fff;font-size:9.5px;font-weight:700;vertical-align:1px}
+#theaterScreen .th-legend .th-vmark{margin-right:4px}
+#theaterScreen .th-subswrap{position:relative;margin-top:10px}
+#theaterScreen .th-subs{height:56vh;overflow-y:auto;padding:8px 6px 70px;border:1px solid var(--line);border-radius:14px;background:var(--surface);-webkit-overflow-scrolling:touch}
+#theaterScreen .th-cue{padding:9px 10px;border-radius:10px;margin-bottom:6px;cursor:pointer;border:1px solid transparent;border-left:4px solid transparent}
+#theaterScreen .th-cue .t{font-size:10px;color:var(--ink-soft);letter-spacing:.04em;margin-bottom:2px}
+#theaterScreen .th-cue .t .th-vmark{margin-left:6px}
+#theaterScreen .th-cue .ko{font-size:14px;line-height:1.55;color:var(--ink-soft)}
+#theaterScreen .th-cue .ja{font-size:15px;line-height:1.6;margin-top:2px;color:var(--ink)}
+#theaterScreen .th-cue.active{background:var(--accent-soft);border-color:var(--line);border-left:4px solid var(--sky)}
+#theaterScreen .th-cue.active .ja{font-weight:700}
+#theaterScreen[data-mode="ko"] .th-cue .ja{display:none}
+#theaterScreen[data-mode="ja"] .th-cue .ko{display:none}
+#theaterScreen .th-backbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:5;display:none;appearance:none;border:0;cursor:pointer;background:var(--btn-grad);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#theaterScreen .th-backbtn.show{display:block}
+#theaterScreen .th-loading{padding:18px 12px;font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+#theaterScreen .th-err{margin-top:10px;padding:12px 14px;border:1.5px solid var(--danger);background:var(--danger-soft);border-radius:14px;font-size:13px;line-height:1.7;color:var(--ink)}
+#theaterScreen .th-err p{margin:0 0 6px}
+#theaterScreen .th-err a{color:var(--accent-ink);font-weight:700}
+#theaterScreen .th-note{font-size:11px;color:var(--ink-soft);line-height:1.7;margin:12px 2px}
+</style>
+
+<!-- 字幕シアター (v172) -->
+<section class="panel" id="panel-theater" role="tabpanel" aria-labelledby="tab-panel-theater" tabindex="0" hidden>
+  <div class="v137-hero" style="--c1:#2b3a8f;--c2:#45bdf2;--spark:#ffd814">
+    <p class="v137-eyebrow">MOA PORT / SUBTITLE THEATER</p>
+    <h2 id="sec-theater" class="v137-title">字幕シアター</h2>
+    <p class="v137-sub">公式字幕と実際の音声を照合した字幕で、動画を観られる場所です。</p>
+    <span class="v137-spark" aria-hidden="true">✦</span>
+  </div>
+  <p class="sec-lede">自動翻訳では伝わりにくい言葉も、韓国語の原文と日本語訳を見比べながら観られます。字幕の行をタップすると、その場面へジャンプします。</p>
+  <div class="note">
+    <span class="tag">字幕について</span>
+    この字幕は、公式字幕をもとにAIが音声と照合し、翻訳したものです。公式字幕ではありません。
+  </div>
+  <div class="th-shelf">
+    <button type="button" class="th-card" id="thShelfCard">
+      <span class="th-card-thumb"><img src="https://i.ytimg.com/vi/-TheZlUPKio/hqdefault.jpg" alt="" loading="lazy"><span class="th-card-play" aria-hidden="true">▶</span></span>
+      <span class="th-card-body">
+        <span class="th-card-title">[TXT-LOG] YEONJUN IN U.S.</span>
+        <span class="th-card-meta">38:35 ／ 字幕647行 ／ 韓国語・日本語</span>
+        <span class="th-card-status"><span class="th-chip">音声照合済 13行</span><span class="th-chip th-chip-sub">公式字幕と音声を照合</span></span>
+        <span class="th-card-go">字幕つきで観る ›</span>
+      </span>
+    </button>
+  </div>
+  <div class="th-kit">
+    <h3>🎬 自分の好きな動画でも作れます</h3>
+    <p>この字幕の作り方をまとめたキットがあります。自分のAIに渡すプロンプトと、プレイヤーの雛形が入っています。Museの無料プランでも作れます。</p>
+    <a class="th-kit-link" href="https://moa-port.github.io/moa-sub-theater/kit.html" target="_blank" rel="noopener">字幕シアター・キットを開く ↗</a>
+    <a class="th-kit-link" href="https://moa-port.github.io/moa-sub-theater/player-template.html" target="_blank" rel="noopener">プレイヤー雛形を開く ↗</a>
+  </div>
+  <button type="button" class="home-back-btn" data-home-btn>🏠 HOMEへ戻る</button>
+</section>
+
+<!-- 字幕シアター 再生画面 (v172) -->
+<section class="th-view" id="theaterScreen" aria-labelledby="thScreenTitle" hidden>
+  <p class="th-kicker">MOA PORT / SUBTITLE THEATER</p>
+  <h2 class="th-title" id="thScreenTitle">[TXT-LOG] YEONJUN IN U.S.</h2>
+  <p class="th-sub">공연부터🎤 힐링🌱까지 연준이가 추억을 기록하는 방법🦊📸（38:35）</p>
+  <div class="th-playerwrap"><div id="thPlayer"></div></div>
+  <div class="th-controls">
+    <div class="th-seg" id="thModeSeg">
+      <button type="button" data-m="ko">韓国語</button>
+      <button type="button" data-m="both" class="on">両方</button>
+      <button type="button" data-m="ja">日本語</button>
+    </div>
+    <a class="th-ytlink" href="https://www.youtube.com/watch?v=-TheZlUPKio" target="_blank" rel="noopener">YouTubeで開く ↗</a>
+  </div>
+  <div class="th-legend"><span class="th-vmark">音声確認済</span>＝音声を複数の認識方式と照合し、公式字幕と違っていた所を直した行です。音声が小さく、聞き取りを確定できなかった行は、公式字幕のままにしています。</div>
+  <div class="th-err" id="thErr" hidden>
+    <p>字幕を読み込めませんでした。通信の状態を確認して、もう一度開いてみてください。</p>
+    <a href="https://www.youtube.com/watch?v=-TheZlUPKio" target="_blank" rel="noopener">YouTubeで開く ↗</a>
+  </div>
+  <div class="th-subswrap">
+    <div class="th-subs" id="thSubs"><p class="th-loading">字幕を読み込んでいます…</p></div>
+    <button type="button" class="th-backbtn" id="thBackBtn">今の再生位置に戻る ↓</button>
+  </div>
+  <p class="th-note">この字幕は、公式字幕をもとにAIが音声と照合し、翻訳したものです。公式字幕ではありません。字幕エリアを手でスクロールすると自動追従が止まり、「今の再生位置に戻る」ボタンが出ます。</p>
+  <button type="button" class="home-back-btn" id="thCloseBtn">🎬 字幕シアターの棚へ戻る</button>
   <button type="button" class="home-back-btn" data-home-btn>🏠 HOMEへ戻る</button>
 </section>
 
@@ -12466,5 +12586,152 @@ html[data-fs="xlarge"] #cgFab{width:48px;height:48px;bottom:75px}
 html[data-fs="xlarge"] #cgFabClose{bottom:93px}
 html[data-fs="xlarge"] #cgFabLabel{bottom:107px}
 </style>
+
+<script>
+/* ===== v172: 字幕シアター ===== */
+(function(){
+"use strict";
+var screen=document.getElementById("theaterScreen");
+if(!screen)return;
+var VIDEO_ID="-TheZlUPKio";
+var DATA_URL="theater/-TheZlUPKio.json";
+var subsEl=document.getElementById("thSubs");
+var backBtn=document.getElementById("thBackBtn");
+var errEl=document.getElementById("thErr");
+var CUES=[],loaded=false,loading=false,currentIdx=-1;
+var follow=true,programmatic=false,progTimer=null,progTarget=null,lastProgEnd=0;
+function fmt(t){var m=Math.floor(t/60),s=Math.floor(t%60);return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+function renderCues(){
+  subsEl.innerHTML="";
+  CUES.forEach(function(c,i){
+    var d=document.createElement("div");
+    d.className="th-cue"; d.id="thCue"+i; d.dataset.start=c.s;
+    var t=document.createElement("div"); t.className="t"; t.textContent=fmt(c.s);
+    if(c.v){var vb=document.createElement("span"); vb.className="th-vmark"; vb.textContent="音声確認済"; t.appendChild(vb);}
+    var ko=document.createElement("div"); ko.className="ko"; ko.textContent=c.ko;
+    var ja=document.createElement("div"); ja.className="ja"; ja.textContent=c.ja;
+    d.appendChild(t); d.appendChild(ko); d.appendChild(ja);
+    d.addEventListener("click",function(){
+      var p=window.__thPlayer;
+      if(p&&p.seekTo){try{p.seekTo(c.s,true); p.playVideo();}catch(e){}}
+      setFollow(true); scrollToCue(i,true);
+    });
+    subsEl.appendChild(d);
+  });
+}
+function loadData(){
+  if(loaded||loading)return;
+  loading=true;
+  fetch(DATA_URL).then(function(r){
+    if(!r.ok)throw new Error("http "+r.status);
+    return r.json();
+  }).then(function(rows){
+    CUES=rows.map(function(x){return {s:x.start,e:x.end,ko:x.ko,ja:x.ja,v:!!x.fixed};});
+    loaded=true; loading=false;
+    errEl.hidden=true;
+    renderCues();
+  }).catch(function(){
+    loading=false;
+    subsEl.innerHTML="";
+    errEl.hidden=false;
+  });
+}
+function ensurePlayer(){
+  if(window.__thPlayer)return;
+  function create(){
+    if(window.__thPlayer)return;
+    try{ window.__thPlayer=new YT.Player("thPlayer",{videoId:VIDEO_ID,playerVars:{rel:0,playsinline:1},events:{}}); }catch(e){}
+  }
+  if(window.YT&&YT.Player){create();return;}
+  var prev=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=function(){ if(prev){try{prev();}catch(e){}} create(); };
+  if(!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')){
+    var tag=document.createElement("script"); tag.src="https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+  }
+}
+function setFollow(v){ follow=v; backBtn.classList.toggle("show",!v); }
+function scrollToCue(i,smooth){
+  var el=document.getElementById("thCue"+i); if(!el)return;
+  var target=Math.max(0, el.offsetTop - subsEl.clientHeight*0.32);
+  progTarget=target; programmatic=true;
+  subsEl.scrollTo({top:target, behavior:smooth?"smooth":"auto"});
+  clearTimeout(progTimer);
+  progTimer=setTimeout(function(){ programmatic=false; progTarget=null; lastProgEnd=Date.now(); }, smooth?2500:150);
+}
+subsEl.addEventListener("scroll",function(){
+  if(programmatic){
+    if(progTarget!==null && Math.abs(subsEl.scrollTop-progTarget)<6){
+      programmatic=false; progTarget=null; clearTimeout(progTimer); lastProgEnd=Date.now();
+    }
+    return;
+  }
+  if(Date.now()-lastProgEnd<500)return;
+  if(follow)setFollow(false);
+},{passive:true});
+backBtn.addEventListener("click",function(){
+  setFollow(true);
+  if(currentIdx>=0)scrollToCue(currentIdx,true);
+});
+document.getElementById("thModeSeg").addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("button"):null; if(!b)return;
+  this.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+  b.classList.add("on");
+  screen.setAttribute("data-mode",b.getAttribute("data-m"));
+});
+function findIdx(t){
+  var lo=0,hi=CUES.length-1,ans=-1;
+  while(lo<=hi){var mid=(lo+hi)>>1; if(CUES[mid].s<=t){ans=mid; lo=mid+1;} else {hi=mid-1;}}
+  return ans;
+}
+setInterval(function(){
+  var p=window.__thPlayer;
+  if(!p||!p.getCurrentTime||screen.hidden||!CUES.length)return;
+  var t; try{ t=p.getCurrentTime(); }catch(e){ return; }
+  var idx=findIdx(t);
+  if(idx!==currentIdx&&idx>=0){
+    if(currentIdx>=0){var old=document.getElementById("thCue"+currentIdx); if(old)old.classList.remove("active");}
+    currentIdx=idx;
+    var el=document.getElementById("thCue"+idx); if(el)el.classList.add("active");
+    if(follow)scrollToCue(idx,false);
+  }
+},250);
+var OTHER_VIEWS=["panel-myactivity","panel-userguide","panel-hoshinomori","panel-glows","panel-cbguide","panel-appmap"];
+function openTheater(){
+  document.querySelectorAll(".panel").forEach(function(p){p.hidden=true;});
+  OTHER_VIEWS.forEach(function(id){var e=document.getElementById(id); if(e)e.hidden=true;});
+  currentIdx=-1; setFollow(true);
+  screen.hidden=false;
+  var y=screen.getBoundingClientRect().top+window.pageYOffset-70;
+  window.scrollTo({top:y<0?0:y,behavior:"auto"});
+  loadData();
+  ensurePlayer();
+}
+function closeTheater(){
+  if(screen.hidden)return;
+  screen.hidden=true;
+  var p=window.__thPlayer;
+  if(p&&p.pauseVideo){try{p.pauseVideo();}catch(e){}}
+}
+var shelf=document.getElementById("thShelfCard");
+if(shelf)shelf.addEventListener("click",openTheater);
+var closeBtn=document.getElementById("thCloseBtn");
+if(closeBtn)closeBtn.addEventListener("click",function(){
+  closeTheater();
+  var tb=document.getElementById("tab-panel-theater");
+  if(tb)tb.click();
+});
+document.querySelectorAll(".tab-btn, [data-home-btn]").forEach(function(b){
+  b.addEventListener("click",function(){closeTheater();});
+});
+["hsOpenBtn","maOpenBtn","gdOpenBtn","cbGateBtn","tabConciergeBtn"].forEach(function(id){
+  var e=document.getElementById(id);
+  if(e)e.addEventListener("click",function(){closeTheater();});
+});
+var vt=document.getElementById("viewToggle");
+if(vt)vt.addEventListener("click",function(){closeTheater();});
+screen.setAttribute("data-mode","both");
+})();
+</script>
+
 </body>
 </html>
