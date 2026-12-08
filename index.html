@@ -5735,7 +5735,7 @@ html[data-theme="perfect-storm"] #panel-myactivity .v35-ma-memo,html[data-theme=
 </section>
 
 <style>
-/* ===== v172: 字幕シアター ===== */
+/* ===== v173: 字幕シアター ===== */
 #panel-theater .th-shelf{margin:14px 0}
 #panel-theater .th-card{display:flex;gap:12px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;box-shadow:var(--shadow);color:var(--ink);font:inherit}
 #panel-theater .th-card:active{transform:scale(.99)}
@@ -5767,7 +5767,7 @@ html[data-theme="perfect-storm"] #panel-myactivity .v35-ma-memo,html[data-theme=
 #theaterScreen .th-vmark{display:inline-block;padding:0 5px;border-radius:6px;background:#2e7d5b;color:#fff;font-size:9.5px;font-weight:700;vertical-align:1px}
 #theaterScreen .th-legend .th-vmark{margin-right:4px}
 #theaterScreen .th-subswrap{position:relative;margin-top:10px}
-#theaterScreen .th-subs{height:56vh;overflow-y:auto;padding:8px 6px 70px;border:1px solid var(--line);border-radius:14px;background:var(--surface);-webkit-overflow-scrolling:touch}
+#theaterScreen .th-subs{height:56vh;overflow-y:auto;padding:8px 6px 48px;border:1px solid var(--line);border-radius:14px;background:var(--surface);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #theaterScreen .th-cue{padding:9px 10px;border-radius:10px;margin-bottom:6px;cursor:pointer;border:1px solid transparent;border-left:4px solid transparent}
 #theaterScreen .th-cue .t{font-size:10px;color:var(--ink-soft);letter-spacing:.04em;margin-bottom:2px}
 #theaterScreen .th-cue .t .th-vmark{margin-left:6px}
@@ -5777,16 +5777,39 @@ html[data-theme="perfect-storm"] #panel-myactivity .v35-ma-memo,html[data-theme=
 #theaterScreen .th-cue.active .ja{font-weight:700}
 #theaterScreen[data-mode="ko"] .th-cue .ja{display:none}
 #theaterScreen[data-mode="ja"] .th-cue .ko{display:none}
-#theaterScreen .th-backbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:5;display:none;appearance:none;border:0;cursor:pointer;background:var(--btn-grad);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#theaterScreen .th-backbtn{position:absolute;right:10px;bottom:10px;z-index:5;display:none;appearance:none;border:0;cursor:pointer;background:var(--btn-grad);color:#fff;font:inherit;font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.3);opacity:.88}
 #theaterScreen .th-backbtn.show{display:block}
 #theaterScreen .th-loading{padding:18px 12px;font-size:13.5px;color:var(--ink-soft);line-height:1.8}
 #theaterScreen .th-err{margin-top:10px;padding:12px 14px;border:1.5px solid var(--danger);background:var(--danger-soft);border-radius:14px;font-size:13px;line-height:1.7;color:var(--ink)}
 #theaterScreen .th-err p{margin:0 0 6px}
 #theaterScreen .th-err a{color:var(--accent-ink);font-weight:700}
 #theaterScreen .th-note{font-size:11px;color:var(--ink-soft);line-height:1.7;margin:12px 2px}
+/* ===== v173: 勉強モード ===== */
+#theaterScreen .th-study{margin-top:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2)}
+#theaterScreen .th-study-title{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);margin:0 0 8px}
+#theaterScreen .th-study-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#theaterScreen .th-study-row + .th-study-row{margin-top:8px}
+#theaterScreen .th-tgl{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-soft);font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
+#theaterScreen .th-tgl.on{background:var(--btn-grad);color:#fff;border-color:transparent}
+#theaterScreen .th-study-note{font-size:11px;color:var(--ink-soft);line-height:1.7;margin:8px 0 0}
+#theaterScreen .th-study-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#theaterScreen .th-study-head .th-study-title{margin:0}
+#theaterScreen .th-study-toggle{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--accent-ink);font:inherit;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer;flex:none}
+#theaterScreen .th-study-body{margin-top:8px}
+#theaterScreen .th-study.closed .th-study-body{display:none}
+#theaterScreen .th-cue{position:relative;padding-right:42px}
+#theaterScreen .th-mark{position:absolute;top:6px;right:8px;appearance:none;border:0;background:transparent;font-size:17px;line-height:1;padding:4px;cursor:pointer;color:var(--ink-soft);opacity:.35}
+#theaterScreen .th-cue.marked .th-mark{color:#E8A13A;opacity:1}
+#theaterScreen[data-mode="study"] .th-cue .ja{display:none}
+#theaterScreen[data-mode="study"] .th-cue.showja .ja{display:block}
+#theaterScreen .th-reveal{display:none;appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--accent-ink);font:inherit;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer;margin-top:6px}
+#theaterScreen[data-mode="study"] .th-reveal{display:inline-block}
+#theaterScreen[data-markfilter="1"] .th-cue:not(.marked){display:none}
+#theaterScreen .th-nomark{display:none;padding:14px 12px;font-size:13px;color:var(--ink-soft);line-height:1.7}
+#theaterScreen .th-nomark.show{display:block}
 </style>
 
-<!-- 字幕シアター (v172) -->
+<!-- 字幕シアター (v173) -->
 <section class="panel" id="panel-theater" role="tabpanel" aria-labelledby="tab-panel-theater" tabindex="0" hidden>
   <div class="v137-hero" style="--c1:#2b3a8f;--c2:#45bdf2;--spark:#ffd814">
     <p class="v137-eyebrow">MOA PORT / SUBTITLE THEATER</p>
@@ -5819,7 +5842,7 @@ html[data-theme="perfect-storm"] #panel-myactivity .v35-ma-memo,html[data-theme=
   <button type="button" class="home-back-btn" data-home-btn>🏠 HOMEへ戻る</button>
 </section>
 
-<!-- 字幕シアター 再生画面 (v172) -->
+<!-- 字幕シアター 再生画面 (v173) -->
 <section class="th-view" id="theaterScreen" aria-labelledby="thScreenTitle" hidden>
   <p class="th-kicker">MOA PORT / SUBTITLE THEATER</p>
   <h2 class="th-title" id="thScreenTitle">[TXT-LOG] YEONJUN IN U.S.</h2>
@@ -5830,16 +5853,39 @@ html[data-theme="perfect-storm"] #panel-myactivity .v35-ma-memo,html[data-theme=
       <button type="button" data-m="ko">韓国語</button>
       <button type="button" data-m="both" class="on">両方</button>
       <button type="button" data-m="ja">日本語</button>
+      <button type="button" data-m="study">勉強</button>
     </div>
     <a class="th-ytlink" href="https://www.youtube.com/watch?v=-TheZlUPKio" target="_blank" rel="noopener">YouTubeで開く ↗</a>
   </div>
   <div class="th-legend"><span class="th-vmark">音声確認済</span>＝音声を複数の認識方式と照合し、公式字幕と違っていた所を直した行です。音声が小さく、聞き取りを確定できなかった行は、公式字幕のままにしています。</div>
+  <div class="th-study" id="thStudy">
+    <div class="th-study-head">
+      <p class="th-study-title">📚 勉強モード</p>
+      <button type="button" class="th-study-toggle" id="thStudyToggle" aria-expanded="true">▾ 閉じる</button>
+    </div>
+    <div class="th-study-body" id="thStudyBody">
+    <div class="th-study-row">
+      <button type="button" class="th-tgl" id="thRepeatBtn" aria-pressed="false">🔁 今の行をリピート</button>
+      <div class="th-seg" id="thRateSeg" role="group" aria-label="再生速度">
+        <button type="button" data-r="0.75">0.75倍</button>
+        <button type="button" data-r="1" class="on">1倍</button>
+        <button type="button" data-r="1.25">1.25倍</button>
+      </div>
+    </div>
+    <div class="th-study-row">
+      <button type="button" class="th-tgl" id="thMarkFilterBtn" aria-pressed="false">★ 印つきだけ見る</button>
+      <button type="button" class="th-tgl" id="thExportBtn">★ 印つきを書き出す</button>
+    </div>
+    <p class="th-study-note">表示を「勉強」にすると韓国語だけが先に出て、行ごとに「訳を見る」で日本語を開けます。★印は端末に保存されます。</p>
+    </div>
+  </div>
   <div class="th-err" id="thErr" hidden>
     <p>字幕を読み込めませんでした。通信の状態を確認して、もう一度開いてみてください。</p>
     <a href="https://www.youtube.com/watch?v=-TheZlUPKio" target="_blank" rel="noopener">YouTubeで開く ↗</a>
   </div>
   <div class="th-subswrap">
     <div class="th-subs" id="thSubs"><p class="th-loading">字幕を読み込んでいます…</p></div>
+    <p class="th-nomark" id="thNoMark">まだ印が付いた行がありません。行の右上の ★ を押すと印が付きます。</p>
     <button type="button" class="th-backbtn" id="thBackBtn">今の再生位置に戻る ↓</button>
   </div>
   <p class="th-note">この字幕は、公式字幕をもとにAIが音声と照合し、翻訳したものです。公式字幕ではありません。字幕エリアを手でスクロールすると自動追従が止まり、「今の再生位置に戻る」ボタンが出ます。</p>
@@ -5872,7 +5918,7 @@ html[data-theme="perfect-storm"] #panel-myactivity .v35-ma-memo,html[data-theme=
   <p>それでも、完璧ではありません。情報が古くなっていたり、間違いが残っていたりすることがあります。大事な申し込みや締切は、必ず公式の案内でも確認してください。</p>
  </details>
  <p class="byline">作った人：Threads <a href="https://www.threads.net/@bi_chwi888" target="_blank" rel="noopener">@bi_chwi888</a></p>
-  <p class="updated">MOA PORT ｜ 2026.12.07</p>
+  <p class="updated">MOA PORT ｜ 2026.12.08</p>
 </footer>
 
 </div>
@@ -12588,7 +12634,7 @@ html[data-fs="xlarge"] #cgFabLabel{bottom:107px}
 </style>
 
 <script>
-/* ===== v172: 字幕シアター ===== */
+/* ===== v173: 字幕シアター ===== */
 (function(){
 "use strict";
 var screen=document.getElementById("theaterScreen");
@@ -12600,6 +12646,14 @@ var backBtn=document.getElementById("thBackBtn");
 var errEl=document.getElementById("thErr");
 var CUES=[],loaded=false,loading=false,currentIdx=-1;
 var follow=true,programmatic=false,progTimer=null,progTarget=null,lastProgEnd=0;
+var MARKS_KEY="moa-theater-marks-v1";
+var marks={}; try{ var _mj=JSON.parse(localStorage.getItem(MARKS_KEY)||"{}"); if(_mj&&typeof _mj==="object")marks=_mj; }catch(e){}
+var markSet={}; (marks[VIDEO_ID]||[]).forEach(function(v){markSet[v]=true;});
+var repeatOn=false,repeatIdx=-1,lastLoopSeek=0,rateVal=1,rateApplied=null,markFilter=false;
+function saveMarks(){ try{ marks[VIDEO_ID]=Object.keys(markSet).map(function(k){return parseFloat(k);}).sort(function(a,b){return a-b;}); localStorage.setItem(MARKS_KEY,JSON.stringify(marks)); }catch(e){} }
+function markedCount(){ return Object.keys(markSet).length; }
+function toast(m){ try{ if(typeof showToast==="function")showToast(m); }catch(e){} }
+function updateNoMark(){ var nm=document.getElementById("thNoMark"); if(!nm)return; nm.classList.toggle("show",markFilter&&markedCount()===0); }
 function fmt(t){var m=Math.floor(t/60),s=Math.floor(t%60);return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
 function renderCues(){
   subsEl.innerHTML="";
@@ -12610,10 +12664,25 @@ function renderCues(){
     if(c.v){var vb=document.createElement("span"); vb.className="th-vmark"; vb.textContent="音声確認済"; t.appendChild(vb);}
     var ko=document.createElement("div"); ko.className="ko"; ko.textContent=c.ko;
     var ja=document.createElement("div"); ja.className="ja"; ja.textContent=c.ja;
-    d.appendChild(t); d.appendChild(ko); d.appendChild(ja);
+    var mk=document.createElement("button"); mk.type="button"; mk.className="th-mark"; mk.textContent="\u2605"; mk.setAttribute("aria-label","この行に印をつける");
+    if(markSet[c.s])d.classList.add("marked");
+    mk.addEventListener("click",function(ev){
+      ev.stopPropagation();
+      if(markSet[c.s]){delete markSet[c.s]; d.classList.remove("marked");}
+      else {markSet[c.s]=true; d.classList.add("marked");}
+      saveMarks(); updateNoMark();
+    });
+    var rv=document.createElement("button"); rv.type="button"; rv.className="th-reveal"; rv.textContent="訳を見る";
+    rv.addEventListener("click",function(ev){
+      ev.stopPropagation();
+      var open=d.classList.toggle("showja");
+      rv.textContent=open?"訳を隠す":"訳を見る";
+    });
+    d.appendChild(t); d.appendChild(ko); d.appendChild(ja); d.appendChild(rv); d.appendChild(mk);
     d.addEventListener("click",function(){
       var p=window.__thPlayer;
       if(p&&p.seekTo){try{p.seekTo(c.s,true); p.playVideo();}catch(e){}}
+      repeatIdx=i;
       setFollow(true); scrollToCue(i,true);
     });
     subsEl.appendChild(d);
@@ -12649,7 +12718,17 @@ function ensurePlayer(){
     var tag=document.createElement("script"); tag.src="https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
   }
 }
-function setFollow(v){ follow=v; backBtn.classList.toggle("show",!v); }
+function cueVisible(i){
+  if(i<0)return false;
+  var el=document.getElementById("thCue"+i); if(!el)return false;
+  var r=el.getBoundingClientRect(), c=subsEl.getBoundingClientRect();
+  return r.bottom>c.top+2 && r.top<c.bottom-2;
+}
+function updateBackBtn(){
+  backBtn.classList.toggle("show", !follow && currentIdx>=0 && !cueVisible(currentIdx));
+}
+function setFollow(v){ follow=v; updateBackBtn(); }
+window.addEventListener("resize",updateBackBtn);
 function scrollToCue(i,smooth){
   var el=document.getElementById("thCue"+i); if(!el)return;
   var target=Math.max(0, el.offsetTop - subsEl.clientHeight*0.32);
@@ -12667,6 +12746,7 @@ subsEl.addEventListener("scroll",function(){
   }
   if(Date.now()-lastProgEnd<500)return;
   if(follow)setFollow(false);
+  updateBackBtn();
 },{passive:true});
 backBtn.addEventListener("click",function(){
   setFollow(true);
@@ -12678,6 +12758,56 @@ document.getElementById("thModeSeg").addEventListener("click",function(ev){
   b.classList.add("on");
   screen.setAttribute("data-mode",b.getAttribute("data-m"));
 });
+var STUDY_KEY="moa-theater-study-open-v1";
+var studyEl=document.getElementById("thStudy");
+var studyTgl=document.getElementById("thStudyToggle");
+var studyOpen=true; try{ studyOpen=localStorage.getItem(STUDY_KEY)!=="0"; }catch(e){}
+function applyStudy(){ if(!studyEl||!studyTgl)return; studyEl.classList.toggle("closed",!studyOpen); studyTgl.textContent=studyOpen?"\u25BE \u9589\u3058\u308B":"\u25B8 \u958B\u304F"; studyTgl.setAttribute("aria-expanded",studyOpen?"true":"false"); }
+if(studyTgl)studyTgl.addEventListener("click",function(){ studyOpen=!studyOpen; try{ localStorage.setItem(STUDY_KEY,studyOpen?"1":"0"); }catch(e){} applyStudy(); });
+applyStudy();
+var repeatBtn=document.getElementById("thRepeatBtn");
+if(repeatBtn)repeatBtn.addEventListener("click",function(){
+  repeatOn=!repeatOn;
+  repeatIdx=repeatOn?currentIdx:-1;
+  repeatBtn.classList.toggle("on",repeatOn);
+  repeatBtn.setAttribute("aria-pressed",repeatOn?"true":"false");
+});
+var rateSeg=document.getElementById("thRateSeg");
+if(rateSeg)rateSeg.addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("button"):null; if(!b)return;
+  this.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+  b.classList.add("on");
+  rateVal=parseFloat(b.getAttribute("data-r"))||1; rateApplied=null;
+  var p=window.__thPlayer;
+  if(p&&p.setPlaybackRate){try{ p.setPlaybackRate(rateVal); rateApplied=rateVal; }catch(e){}}
+});
+var mfBtn=document.getElementById("thMarkFilterBtn");
+if(mfBtn)mfBtn.addEventListener("click",function(){
+  markFilter=!markFilter;
+  mfBtn.classList.toggle("on",markFilter);
+  mfBtn.setAttribute("aria-pressed",markFilter?"true":"false");
+  if(markFilter)screen.setAttribute("data-markfilter","1"); else screen.removeAttribute("data-markfilter");
+  updateNoMark();
+});
+var exBtn=document.getElementById("thExportBtn");
+if(exBtn)exBtn.addEventListener("click",function(){
+  var out=[];
+  CUES.forEach(function(c){ if(markSet[c.s])out.push({videoId:VIDEO_ID,start:c.s,ko:c.ko,ja:c.ja}); });
+  if(!out.length){ toast("まだ印が付いた行がありません"); return; }
+  var text=JSON.stringify(out,null,2);
+  function done(){ toast("印つき "+out.length+"行をコピーしました"); }
+  function dl(){
+    try{
+      var blob=new Blob([text],{type:"application/json"});
+      var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="theater-marks-"+VIDEO_ID+".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+      toast("印つき "+out.length+"行を書き出しました");
+    }catch(e){}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,dl); }
+  else dl();
+});
 function findIdx(t){
   var lo=0,hi=CUES.length-1,ans=-1;
   while(lo<=hi){var mid=(lo+hi)>>1; if(CUES[mid].s<=t){ans=mid; lo=mid+1;} else {hi=mid-1;}}
@@ -12687,6 +12817,18 @@ setInterval(function(){
   var p=window.__thPlayer;
   if(!p||!p.getCurrentTime||screen.hidden||!CUES.length)return;
   var t; try{ t=p.getCurrentTime(); }catch(e){ return; }
+  if(repeatOn){
+    if(repeatIdx<0)repeatIdx=currentIdx;
+    if(repeatIdx>=0){
+      var rc=CUES[repeatIdx];
+      var rend=(typeof rc.e==="number"&&rc.e>rc.s)?rc.e:((repeatIdx+1<CUES.length)?CUES[repeatIdx+1].s:rc.s+5);
+      if(t>=rend-0.05&&Date.now()-lastLoopSeek>800){
+        lastLoopSeek=Date.now();
+        if(p.seekTo){try{ p.seekTo(rc.s,true); }catch(e){}}
+        t=rc.s;
+      }
+    }
+  }
   var idx=findIdx(t);
   if(idx!==currentIdx&&idx>=0){
     if(currentIdx>=0){var old=document.getElementById("thCue"+currentIdx); if(old)old.classList.remove("active");}
@@ -12694,6 +12836,8 @@ setInterval(function(){
     var el=document.getElementById("thCue"+idx); if(el)el.classList.add("active");
     if(follow)scrollToCue(idx,false);
   }
+  if(rateApplied!==rateVal&&p.setPlaybackRate){ try{ p.setPlaybackRate(rateVal); rateApplied=rateVal; }catch(e){} }
+  updateBackBtn();
 },250);
 var OTHER_VIEWS=["panel-myactivity","panel-userguide","panel-hoshinomori","panel-glows","panel-cbguide","panel-appmap"];
 function openTheater(){
