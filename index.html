@@ -2014,6 +2014,23 @@ html[data-theme="perfect-storm"] #topbar .home-btn,html[data-theme="perfect-stor
           <!-- STEP 5 : まもなく締切（予定タブの data-deadline から自動生成。内容は新規スクリプトが差し込む） -->
 
     <!-- HOMEの紹介カードは v30 で外した。各ページを開く既存の仕組み（グリッドの星の森ドア／星の森→MY ACTIVITY／コンシェルジュのジャンプ）が下のボタンを押して開くため、ボタン要素だけを残している -->
+  <!-- ===== v182 今日の1曲おみくじ ===== -->
+  <div class="v3-card v182-om" id="v182Omikuji">
+    <h3 class="v3-h3">🎋 今日の1曲おみくじ</h3>
+    <p class="v182-om-bday" id="v182OmBday" hidden></p>
+    <div id="v182OmBefore">
+      <p style="margin:0 0 10px">1日1回だけ引ける、今日の1曲。吉凶はなし、出会いだけ。</p>
+      <button type="button" class="v182-om-btn" id="v182OmBtn">おみくじを引く</button>
+    </div>
+    <div id="v182OmAfter" hidden>
+      <p class="v182-om-song" id="v182OmSong"></p>
+      <p class="v182-om-album" id="v182OmAlbum"></p>
+      <p class="v182-om-msg" id="v182OmMsg"></p>
+      <div class="tp-links" id="v182OmLinks" style="margin-top:8px"></div>
+      <p class="v3-small" style="margin:10px 0 0">今日は引いたよ。また明日。</p>
+    </div>
+  </div>
+
   <div class="v30-sr-portal" aria-hidden="true">
     <button type="button" id="maOpenBtn" tabindex="-1">MY ACTIVITYをひらく</button>
     <button type="button" id="gdOpenBtn" tabindex="-1">使い方ガイドをひらく</button>
@@ -9662,6 +9679,7 @@ window.addEventListener("pageshow",function(ev){if(ev.persisted){msgs.innerHTML=
   };
   var TP_SOLO_DAYS={     "1107":{k:"P1",label:"『NO LABELS: PART 01』",who:"ヨンジュン"},     "0710":{k:"P2",label:"『NO LABELS: PART 02』",who:"ヨンジュン"},     "0919":{k:"GG",label:"『GGUM』",who:"ヨンジュン"},     "0327":{k:"PN",label:"『Panic』",who:"ボムギュ"}   };
   var TP_MOA_SONG="교환일기 (두밧두 와리와리) (MOA Diary (Dubaddu Wari Wari))";
+  window.TP_POOL=TP_POOL;window.TP_BIRTHDAYS=TP_BIRTHDAYS;
   function tpSong(ref){return ref<TP_POOL.length?TP_POOL[ref]:TP_SOLO[ref-TP_POOL.length];}
   function tpFind(title){for(var i=0;i<TP_POOL.length;i++){if(TP_POOL[i].t===title)return i;}return -1;}
   function tpAnniv(dn){
@@ -12996,5 +13014,186 @@ screen.setAttribute("data-mode","both");
 })();
 </script>
 <!-- ===== v181 音声ガイド ここまで ===== -->
+<!-- ===== v182 今日の1曲おみくじ ここから ===== -->
+<style>
+.v182-om-bday{margin:0 0 8px;font-size:13.5px;font-weight:800;color:var(--accent-ink,#0C7C78)}
+.v182-om-btn{font:inherit;font-size:15px;font-weight:800;min-height:48px;padding:10px 28px;border-radius:999px;border:none;cursor:pointer;color:#fff;background:var(--btn-grad,linear-gradient(135deg,#16B5A3,#45BDF2));box-shadow:0 6px 16px rgba(12,124,120,.22);-webkit-tap-highlight-color:transparent}
+.v182-om-btn:active{transform:translateY(1px)}
+.v182-om-song{font-size:19px;font-weight:800;margin:2px 0}
+.v182-om-album{font-size:13px;color:var(--ink-soft);margin:0 0 6px}
+.v182-om-msg{font-size:15px;line-height:1.6;margin:0}
+</style>
+<script>
+/* ===== v182 今日の1曲おみくじ =====
+   1日1回だけ引ける「今日の1曲」。吉凶・順位・達成率はなし、曲との出会いだけ。
+   曲プールは TXT PICK の TP_POOL（117曲）をそのまま使う（window.TP_POOL 経由）。
+   日付キーは既存の dayKey()（JST・04:00境界）を使い、結果はその日ずっと同じ表示。
+   メンバーの誕生日は TP_BIRTHDAYS の対象曲を重み付け（約30%）し、カードに誕生日表示を添える。
+   一言メッセージは基本30種（うち笑える系6種）。前回と同じメッセージは抽選から外す。
+   記念日・季節は特別メッセージを優先する。 */
+(function(){
+  "use strict";
+  var card=document.getElementById("v182Omikuji");
+  if(!card)return;
+  var KEY="moa-omikuji-v1";
+  var BASE=[
+    {id:"m01",t:"この曲と、今日を。"},
+    {id:"m02",t:"聴いても、聴かなくても。"},
+    {id:"m03",t:"今日の空気に、この1曲。"},
+    {id:"m04",t:"ふと耳に残る、それで十分。"},
+    {id:"m05",t:"今日はこの曲が、そばにいます。"},
+    {id:"m06",t:"なんでもない日に、1曲。"},
+    {id:"m07",t:"あなたの今日に、小さな音を。"},
+    {id:"m08",t:"急がなくていい日の、1曲。"},
+    {id:"m09",t:"この曲は、今日の景色に似合うかも。"},
+    {id:"m10",t:"聴くかどうかは、あなた次第。"},
+    {id:"m11",t:"今日の分のお楽しみ、1曲だけ。"},
+    {id:"m12",t:"そっと置いておくね、この曲。"},
+    {id:"m13",t:"気分が向いたら、どうぞ。"},
+    {id:"m14",t:"今日のあなたに、届くといいな。"},
+    {id:"m15",t:"音のある休憩を、どうぞ。"},
+    {id:"m16",t:"この1曲と、ゆるやかな今日を。"},
+    {id:"m17",t:"選ばれたのは、この曲でした。"},
+    {id:"m18",t:"今日の相方は、この曲。"},
+    {id:"m19",t:"はじまりにも、終わりにも、この1曲。"},
+    {id:"m20",t:"何度目でも、初めてでも。"},
+    {id:"m21",t:"今日の音は、これ。"},
+    {id:"m22",t:"静かな日に、静かな1曲。"},
+    {id:"m23",t:"あなたのペースで、どうぞ。"},
+    {id:"m24",t:"この曲が、今日を少しだけ明るくしたら。"},
+    {id:"m25",t:"今日の運勢の代わりに、この曲。",f:1},
+    {id:"m26",t:"引いた曲が今日の正解ってことで。",f:1},
+    {id:"m27",t:"大吉とかはないけど、この曲はある。",f:1},
+    {id:"m28",t:"作業用BGMのつもりが、聴き入っちゃうやつ。",f:1},
+    {id:"m29",t:"おみくじ係の独断で、この曲。",f:1},
+    {id:"m30",t:"今日のラッキーソング、たぶんこれ。",f:1}
+  ];
+  var SPECIAL={
+    bday:[
+      {id:"sb1",t:"{name}の誕生日に、この曲。"},
+      {id:"sb2",t:"今日は{name}の日。お祝いの気持ちで、1曲。"},
+      {id:"sb3",t:"{name}、お誕生日おめでとう。の気持ちを込めて、この1曲。"}
+    ],
+    debut:[
+      {id:"sd1",t:"デビューの日に、この曲。"},
+      {id:"sd2",t:"始まりの日に、今日の1曲。"}
+    ],
+    jpdebut:[
+      {id:"sj1",t:"日本デビューの日に、この曲。"},
+      {id:"sj2",t:"日本で出会えた記念日に、1曲。"}
+    ],
+    moa:[
+      {id:"sm1",t:"MOAの日に、この曲。"},
+      {id:"sm2",t:"MOAでいる今日に、ありがとうの1曲。"}
+    ],
+    xmas:[
+      {id:"sx1",t:"クリスマスの空気に、この曲。"},
+      {id:"sx2",t:"冬の日に、温かい1曲を。"},
+      {id:"sx3",t:"メリークリスマス。今日の贈り物は、この曲。"}
+    ],
+    newyear:[
+      {id:"sn1",t:"年越しの空気に、この1曲。"},
+      {id:"sn2",t:"新しい年も、音楽と一緒に。"},
+      {id:"sn3",t:"この時期だけの静けさに、この曲。"}
+    ]
+  };
+  var BDAYS={"0205":"テヒョン","0313":"ボムギュ","0814":"ヒュニンカイ","0913":"ヨンジュン","1205":"スビン"};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return{};}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+  function todayKey(){
+    try{return dayKey();}
+    catch(e){
+      var d=new Date(Date.now()+9*60*60*1000-4*60*60*1000);
+      return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
+    }
+  }
+  function contextOf(md){
+    if(BDAYS[md])return{type:"bday",name:BDAYS[md]};
+    if(md==="0304")return{type:"debut"};
+    if(md==="0115")return{type:"jpdebut"};
+    if(md==="0822")return{type:"moa"};
+    if(md>="1220"&&md<="1225")return{type:"xmas"};
+    if(md>="1229"||md<="0103")return{type:"newyear"};
+    return null;
+  }
+  function pickMessage(ctx,lastId){
+    var pool=(ctx&&SPECIAL[ctx.type])?SPECIAL[ctx.type].slice():BASE.slice();
+    var cand=pool.filter(function(m){return m.id!==lastId;});
+    if(!cand.length)cand=pool;
+    var m=cand[Math.floor(Math.random()*cand.length)];
+    var text=m.t;
+    if(ctx&&ctx.type==="bday")text=text.split("{name}").join(ctx.name);
+    return{id:m.id,text:text};
+  }
+  function bdaySongIdx(md){
+    var out=[],pool=window.TP_POOL||[];
+    var bd=(window.TP_BIRTHDAYS||{})[md];
+    var titles=(bd&&bd.songs)?bd.songs:[];
+    titles.forEach(function(t){
+      for(var i=0;i<pool.length;i++){if(pool[i].t===t){out.push(i);break;}}
+    });
+    return out;
+  }
+  function drawSong(md){
+    var pool=window.TP_POOL||[];
+    if(!pool.length)return -1;
+    var bag=[],i,k;
+    for(i=0;i<pool.length;i++)bag.push(i);
+    if(BDAYS[md]){
+      bdaySongIdx(md).forEach(function(ix){for(k=0;k<49;k++)bag.push(ix);});
+    }
+    return bag[Math.floor(Math.random()*bag.length)];
+  }
+  var bdayEl=document.getElementById("v182OmBday");
+  var before=document.getElementById("v182OmBefore");
+  var after=document.getElementById("v182OmAfter");
+  function renderResult(rec){
+    var pool=window.TP_POOL||[];
+    var s=pool[rec.song];
+    if(!s)return false;
+    document.getElementById("v182OmSong").textContent="『"+s.t+"』";
+    document.getElementById("v182OmAlbum").textContent=s.a||"";
+    document.getElementById("v182OmMsg").textContent=rec.msgText||"";
+    var links=document.getElementById("v182OmLinks");
+    links.innerHTML="";
+    [["Spotify",s.s],["Apple Music",s.am],["YouTube Music",s.ym]].forEach(function(pair){
+      if(!pair[1])return;
+      var a=document.createElement("a");
+      a.className="tp-chip";a.href=pair[1];a.target="_blank";a.rel="noopener";
+      a.textContent=pair[0];
+      links.appendChild(a);
+    });
+    before.hidden=true;
+    after.hidden=false;
+    return true;
+  }
+  function init(){
+    var key=todayKey();
+    var md=key.slice(5,7)+key.slice(8,10);
+    var ctx=contextOf(md);
+    if(ctx&&ctx.type==="bday"){
+      bdayEl.textContent="🎂 今日は"+ctx.name+"の誕生日";
+      bdayEl.hidden=false;
+    }
+    var st=load();
+    if(st.draw&&st.draw.date===key&&renderResult(st.draw))return;
+    var btn=document.getElementById("v182OmBtn");
+    if(!btn)return;
+    btn.addEventListener("click",function(){
+      var songIx=drawSong(md);
+      if(songIx<0)return;
+      var msg=pickMessage(ctx,st.lastMsgId||null);
+      var rec={date:key,song:songIx,msgId:msg.id,msgText:msg.text};
+      st.draw=rec;
+      st.lastMsgId=msg.id;
+      save(st);
+      renderResult(rec);
+    });
+  }
+  init();
+})();
+</script>
+<!-- ===== v182 今日の1曲おみくじ ここまで ===== -->
+
 </body>
 </html>
