@@ -1466,6 +1466,23 @@ html[data-theme="perfect-storm"] .hq-toc-btn{background:linear-gradient(145deg,#
 .hq-dl-row .d{display:block;white-space:normal;margin:0 0 3px;font-size:14.5px}
 /* v189: 説明文（lede）を薄い枠で囲み、一覧との境をはっきりさせる */
 .v100-apply .v100-lede{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 6px;color:var(--accent-ink)}
+/* v190: TikTok公式カード（試作）。タップで公式埋め込みを読み込む */
+.v190-tt-title{font-size:16px;font-weight:800;color:var(--ink);margin:18px 0 4px}
+.v190-tt{margin:6px 0 20px}
+.v190-tt-face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:180px;border:1px solid var(--line);border-radius:16px;background:#111;color:#fff;cursor:pointer;padding:20px 12px}
+.v190-tt-note{font-size:36px;line-height:1}
+.v190-tt-cap{font-size:14.5px;font-weight:700}
+.v190-tt-sub{font-size:12px;opacity:.75}
+.v190-tt .tiktok-embed{margin:0 auto}
+/* v191: おみくじをカルーセルのスライドへ。HOMEのおみくじ跡地にTikTokカード */
+.v113-slide.v191-omslide{background:linear-gradient(120deg,#a8437f,#5d4390 72%,#463371);cursor:default;padding:16px 54px 30px;display:flex;flex-direction:column;color:#fff}
+.v191-omslide .v128-eb{color:#ffe9a8;font-size:11px;font-weight:800;letter-spacing:.14em}
+.v191-omslide .v182-om{background:transparent;border:0;box-shadow:none;margin:8px 0 0;padding:0;color:#fff}
+.v191-omslide .v182-om .v3-h3{color:#fff;margin-top:0}
+.v191-omslide .v182-om-album{color:rgba(255,255,255,.85)}
+.v191-omslide .v182-om .v3-small{color:rgba(255,255,255,.85)}
+.v191-omslide .v182-om-bday{color:#ffe9a8}
+.v191-ttcard .v190-tt-face{margin-top:8px}
 .v100-apply{margin:0 0 22px}
 .v100-lede{font-size:14px;color:var(--ink-soft);line-height:1.7;margin:0 0 6px}
 .hq-reg summary{cursor:pointer;font-weight:800;color:var(--accent-ink);padding:6px 0}
@@ -1928,6 +1945,24 @@ html[data-theme="perfect-storm"] #topbar .home-btn,html[data-theme="perfect-stor
           </a>
         </div>
       </div>
+      <div class="v113-slide v191-omslide">
+        <span class="v128-eb"><span>OMIKUJI / TODAY'S SONG</span></span>
+  <div class="v3-card v182-om" id="v182Omikuji">
+    <h3 class="v3-h3">🎋 今日の1曲おみくじ</h3>
+    <p class="v182-om-bday" id="v182OmBday" hidden></p>
+    <div id="v182OmBefore">
+      <p style="margin:0 0 10px">1日1回だけ引ける、今日の1曲。吉凶はなし、出会いだけ。</p>
+      <button type="button" class="v182-om-btn" id="v182OmBtn">おみくじを引く</button>
+    </div>
+    <div id="v182OmAfter" hidden>
+      <p class="v182-om-song" id="v182OmSong"></p>
+      <p class="v182-om-album" id="v182OmAlbum"></p>
+      <p class="v182-om-msg" id="v182OmMsg"></p>
+      <div class="tp-links" id="v182OmLinks" style="margin-top:8px"></div>
+      <p class="v3-small" style="margin:10px 0 0">今日は引いたよ。また明日。</p>
+    </div>
+  </div>
+      </div>
     </div>
     <div class="v113-dots" id="v113Dots" aria-hidden="true"></div>
     <button type="button" class="v123-arrow v123-prev" id="v123Prev" aria-label="前のスライド">‹</button>
@@ -2019,21 +2054,16 @@ html[data-theme="perfect-storm"] #topbar .home-btn,html[data-theme="perfect-stor
           <!-- STEP 5 : まもなく締切（予定タブの data-deadline から自動生成。内容は新規スクリプトが差し込む） -->
 
     <!-- HOMEの紹介カードは v30 で外した。各ページを開く既存の仕組み（グリッドの星の森ドア／星の森→MY ACTIVITY／コンシェルジュのジャンプ）が下のボタンを押して開くため、ボタン要素だけを残している -->
-  <!-- ===== v182 今日の1曲おみくじ ===== -->
-  <div class="v3-card v182-om" id="v182Omikuji">
-    <h3 class="v3-h3">🎋 今日の1曲おみくじ</h3>
-    <p class="v182-om-bday" id="v182OmBday" hidden></p>
-    <div id="v182OmBefore">
-      <p style="margin:0 0 10px">1日1回だけ引ける、今日の1曲。吉凶はなし、出会いだけ。</p>
-      <button type="button" class="v182-om-btn" id="v182OmBtn">おみくじを引く</button>
-    </div>
-    <div id="v182OmAfter" hidden>
-      <p class="v182-om-song" id="v182OmSong"></p>
-      <p class="v182-om-album" id="v182OmAlbum"></p>
-      <p class="v182-om-msg" id="v182OmMsg"></p>
-      <div class="tp-links" id="v182OmLinks" style="margin-top:8px"></div>
-      <p class="v3-small" style="margin:10px 0 0">今日は引いたよ。また明日。</p>
-    </div>
+  <!-- ===== v191 TikTok公式カード（おみくじの跡地） ===== -->
+  <div class="v3-card v191-ttcard">
+    <h3 class="v3-h3">♪ TikTok公式</h3>
+    <p class="v78-vid-t">「Getting off? 🛗🪽」YEONJUN <span class="v78-vid-ch">TXT公式TikTok・2026.12.10</span></p>
+    <button type="button" class="v190-tt-face" data-ttload="7717126534208736518" aria-label="TikTok動画を表示する">
+      <span class="v190-tt-note" aria-hidden="true">♪</span>
+      <span class="v190-tt-cap">タップでTikTokを表示</span>
+      <span class="v190-tt-sub">公式の埋め込みプレーヤーが開きます</span>
+    </button>
+    <a class="v78-vid-a" href="https://www.tiktok.com/@txt.bighitent/video/7717126534208736518" target="_blank" rel="noopener">TikTokで開く ↗</a>
   </div>
 
   <div class="v30-sr-portal" aria-hidden="true">
@@ -5440,6 +5470,16 @@ html[data-theme="perfect-storm"] #panel-myactivity .v35-ma-memo,html[data-theme=
   </div>
   <p class="sec-lede">公式チャンネルの動画をアルバムごとにまとめてあります。</p>
     <p class="v84-vid-note">音楽番組や制作チャンネルなど、公式の配信元の動画も含みます。</p>
+  <h3 class="v190-tt-title">TikTok公式</h3>
+  <div class="v78-vid v190-tt">
+    <p class="v78-vid-t">「Getting off? 🛗🪽」YEONJUN <span class="v78-vid-ch">TXT公式TikTok・2026.12.10</span></p>
+    <button type="button" class="v190-tt-face" data-ttload="7717126534208736518" aria-label="TikTok動画を表示する">
+      <span class="v190-tt-note" aria-hidden="true">♪</span>
+      <span class="v190-tt-cap">タップでTikTokを表示</span>
+      <span class="v190-tt-sub">公式の埋め込みプレーヤーが開きます</span>
+    </button>
+    <a class="v78-vid-a" href="https://www.tiktok.com/@txt.bighitent/video/7717126534208736518" target="_blank" rel="noopener">TikTokで開く ↗</a>
+  </div>
 
   <details class="v79-era" open>
     <summary><span class="v79-era-name">PERFECT STORM期（2026）</span><span class="v79-era-n">12本</span></summary>
@@ -13325,6 +13365,31 @@ screen.setAttribute("data-mode","both");
 })();
 </script>
 <!-- ===== v182 今日の1曲おみくじ ここまで ===== -->
+<script>
+/* v190: TikTok埋め込みのタップ読み込み */
+(function(){
+  document.addEventListener("click",function(e){
+    var btn=e.target&&e.target.closest?e.target.closest("[data-ttload]"):null;
+    if(!btn)return;
+    var id=btn.getAttribute("data-ttload");
+    var url="https://www.tiktok.com/@txt.bighitent/video/"+id;
+    var bq=document.createElement("blockquote");
+    bq.className="tiktok-embed";
+    bq.setAttribute("cite",url);
+    bq.setAttribute("data-video-id",id);
+    bq.style.maxWidth="605px";
+    bq.style.minWidth="300px";
+    bq.innerHTML='<section><a target="_blank" rel="noopener" href="'+url+'">TXT公式TikTokの動画を見る</a></section>';
+    btn.replaceWith(bq);
+    if(!document.querySelector('script[src="https://www.tiktok.com/embed.js"]')){
+      var sc=document.createElement("script");
+      sc.async=true;
+      sc.src="https://www.tiktok.com/embed.js";
+      document.body.appendChild(sc);
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
