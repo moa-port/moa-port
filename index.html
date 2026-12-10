@@ -10785,11 +10785,13 @@ function renderNow(){
  /* v115: お祝い帯をやめ、TOP NEWS（ジャジャーンで出したニュースの一覧）にする */
  var dk86=p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.date).padStart(2,"0");
  var newsItems=[];
+ if(dk86>="2026-12-10"&&dk86<="2026-12-12")newsItems.push("pt"); /* v194: プラチナ認定 */
  if(dk86>="2026-12-09"&&dk86<="2026-12-11")newsItems.push("bb");
  if(dk86>="2026-12-06"&&dk86<="2026-12-08")newsItems.push("txt");
  if(dk86>="2026-12-05"&&dk86<="2026-12-07")newsItems.push("yj");
  if(newsItems.length){
   var newsHtml={
+   pt:'<button type="button" class="v115-news-row" id="v115NewsPt"><span class="v115-news-date">12/10</span><span class="v115-news-title">🏆 『PERFECT STORM』が日本レコード協会「プラチナ」認定（累計出荷25万枚超）</span><span class="v115-news-open" aria-hidden="true">›</span></button>',
    bb:'<button type="button" class="v115-news-row" id="v115NewsBb"><span class="v115-news-date">12/9</span><span class="v115-news-title">🏆 『PERFECT STORM』Billboard 200で2週連続トップ20（World Albumsは2週連続1位）</span><span class="v115-news-open" aria-hidden="true">›</span></button>',
    txt:'<button type="button" class="v115-news-row" id="v115NewsTxt"><span class="v115-news-date">12/6</span><span class="v115-news-title">🏆 TXTがAAA 2026で大賞「今年の歌手」を受賞（ベストボーカルパフォーマンスとあわせて2冠）</span><span class="v115-news-open" aria-hidden="true">›</span></button>',
    yj:'<button type="button" class="v115-news-row" id="v115NewsYj"><span class="v115-news-date">12/5</span><span class="v115-news-title">🏆 YEONJUNがAAA 2026で2冠受賞（Grand Presence of KPop／AAAベストミュージシャン）</span><span class="v115-news-open" aria-hidden="true">›</span></button>'
@@ -10805,6 +10807,8 @@ function renderNow(){
    var caret=nTg.querySelector(".v115-news-caret");
    if(caret)caret.textContent=open?"△":"▽";
   });
+  var nP=document.getElementById("v115NewsPt");
+  if(nP)nP.addEventListener("click",function(){if(typeof window.MOA_openAward4==="function")window.MOA_openAward4();});
   var nB=document.getElementById("v115NewsBb");
   if(nB)nB.addEventListener("click",function(){if(typeof window.MOA_openAward3==="function")window.MOA_openAward3();});
   var nT=document.getElementById("v115NewsTxt");
@@ -11738,6 +11742,22 @@ body.v62-anniv-open #cgFab,body.v62-anniv-open #cgFabClose,body.v62-anniv-open #
     </div>
   </div>
 </div>
+<div class="v60a" id="v194Award" hidden role="dialog" aria-modal="true" aria-labelledby="v194AwardTitle">
+  <div class="v60a-card" id="v194AwardCard">
+    <div class="v60a-confetti" id="v194AwardConfetti" aria-hidden="true"></div>
+    <div class="v60a-in">
+      <p class="v60a-kicker">🏆 CONGRATULATIONS 🏆</p>
+      <h2 class="v60a-title" id="v194AwardTitle">『PERFECT STORM』プラチナ認定🎉</h2>
+      <p class="v86a-awards">日本レコード協会ゴールドディスク「プラチナ」認定</p>
+      <p class="v60a-song">日本レコード協会のゴールドディスクで「プラチナ」認定を受けました（2026年11月度・累計出荷25万枚超）。今年発売の3作品すべてがプラチナ認定です</p>
+      <div class="v60a-btns">
+        <a class="v60a-gift" href="https://prtimes.jp/main/html/rd/p/000000695.000010908.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">発表を見る ↗</a>
+        <button type="button" class="v60a-close" id="v194AwardClose">閉じる</button>
+        <button type="button" class="v60a-close" id="v194AwardHide">今日は表示しない</button>
+      </div>
+    </div>
+  </div>
+</div>
 <style>
 /* ---------- v63 : ジャジャーン共通基盤・ラジオ集中・ガイド画像/音声 ---------- */
 .v63r-card{max-height:88vh;overflow-y:auto;text-align:left;--anniv-c:#45BDF2}
@@ -12041,6 +12061,42 @@ if(award3Overlay){
   }
 }
 window.MOA_openAward3=function(){if(award3Overlay&&award3InRange()&&!resting())openAward3();};
+/* ===== v194：認定お祝い（『PERFECT STORM』日本レコード協会ゴールドディスク「プラチナ」認定／表示期間 2026-12-10〜12-12 JST暦日／Billboardお祝いの次） ===== */
+var award4Overlay=document.getElementById("v194Award");
+function award4InRange(){return KEY>="2026-12-10"&&KEY<="2026-12-12";}
+function openAward4(){
+  var card=document.getElementById("v194AwardCard");
+  card.style.setProperty("--anniv-c","#7C8DA6");
+  if(!reduced){
+    var conf=document.getElementById("v194AwardConfetti");
+    var colors=["#B8C4CE","#FFD814","#45BDF2","#FF9FB2","#E8EEF2"];
+    var html="";
+    for(var j=0;j<16;j++){
+      var sz=6+(j%4)*2;
+      var left=(3+((j*59)%92));
+      var dur=(2.8+((j*37)%20)/10).toFixed(1);
+      var delay=((j*53)%24)/10;
+      var rad=(j%3===0)?"50%":"2px";
+      html+='<span style="left:'+left+'%;width:'+sz+'px;height:'+sz+'px;border-radius:'+rad+';background:'+colors[j%colors.length]+';animation-duration:'+dur+'s;animation-delay:'+delay+'s"></span>';
+    }
+    conf.innerHTML=html;
+  }
+  showOverlay(award4Overlay);
+}
+function closeAward4(action){
+  if(current&&current.id==="award-riaj-platinum"){advance(action);return;}
+  if(action==="hide")hideToday("award-riaj-platinum");
+  hideOverlay(award4Overlay,function(){document.body.classList.remove("v62-anniv-open");});
+}
+if(award4Overlay){
+  document.getElementById("v194AwardClose").addEventListener("click",function(){closeAward4("close");});
+  document.getElementById("v194AwardHide").addEventListener("click",function(){closeAward4("hide");});
+  award4Overlay.addEventListener("click",function(e){if(e.target===award4Overlay)closeAward4("close");});
+  if(award4InRange()){
+    queue.push({id:"award-riaj-platinum",pri:2.8,overlay:award4Overlay,open:openAward4});
+  }
+}
+window.MOA_openAward4=function(){if(award4Overlay&&award4InRange()&&!resting())openAward4();};
 /* ===== ラジオ集中（対象日の時間帯だけ） ===== */
 var radioOverlay=document.getElementById("v63Radio");
 (function(){
