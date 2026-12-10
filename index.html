@@ -1461,6 +1461,11 @@ html[data-theme="perfect-storm"] .hq-toc-btn{background:linear-gradient(145deg,#
 #hq-pace-io-text{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;box-sizing:border-box;background:var(--surface);color:var(--ink)}
 .hq-dl-row{display:flex;gap:10px;align-items:baseline;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
 .hq-dl-row .d{font-weight:800;color:var(--accent-ink);white-space:nowrap}
+/* v189: 申込・販売リストの読みやすさ改善。日付を上の行に置き、本文は全幅で表示する */
+.hq-dl-row{display:block;padding:10px 2px 12px;line-height:1.65}
+.hq-dl-row .d{display:block;white-space:normal;margin:0 0 3px;font-size:14.5px}
+/* v189: 説明文（lede）を薄い枠で囲み、一覧との境をはっきりさせる */
+.v100-apply .v100-lede{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 6px;color:var(--accent-ink)}
 .v100-apply{margin:0 0 22px}
 .v100-lede{font-size:14px;color:var(--ink-soft);line-height:1.7;margin:0 0 6px}
 .hq-reg summary{cursor:pointer;font-weight:800;color:var(--accent-ink);padding:6px 0}
